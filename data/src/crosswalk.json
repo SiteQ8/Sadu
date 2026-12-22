@@ -1,6 +1,6 @@
 {
- "note_en": "This mapping is the project's own analysis at the control area level. It is not an official mapping by the Central Bank of Kuwait, PCI SSC, Swift or ISO. Pairwise views between ISO, PCI and Swift are derived through the CORF hub.",
- "note_ar": "هذه المقابلة تحليل خاص بالمشروع على مستوى مجالات الضوابط وليست مقابلة رسمية من بنك الكويت المركزي أو PCI SSC أو Swift أو ISO كما تُشتق العروض الثنائية بين ISO و PCI و Swift عبر محور CORF.",
+ "note_en": "This mapping is our own analysis at the control area level. It is not an official mapping by the Central Bank of Kuwait, PCI SSC, Swift or ISO. The pairs between ISO, PCI and Swift are worked out from how each of them maps to CORF.",
+ "note_ar": "هذه المقابلة من تحليلنا على مستوى بنود الضوابط، وليست مقابلة رسمية من بنك الكويت المركزي أو PCI SSC أو Swift أو ISO، أما المقابلة بين ISO وPCI وSwift مباشرة فمستنتجة من مقابلة كل منها مع CORF.",
  "map": {
   "crb:4.1.1": {
    "iso": [

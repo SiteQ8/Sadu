@@ -1,8 +1,5 @@
-/* Sadu. A working register for the CBK Cyber and Operational Resilience Framework.
-   The world of Kuwaiti Sadu weaving lends four things and only these: one typeface (Readex Pro),
-   the palette of the loom (undyed wool sand, madder red, black goat hair, a little ochre),
-   the density of a ledger, and one signature move: the woven diamond band at the head of the page.
-   Everything else is a standard control the visitor already knows. */
+/* Sadu, the register of the CBK framework. The colours are those of the woven wool, and the band of diamonds at the
+   top of the page is the only ornament. The rules are in DESIGN.md. */
 :root {
   --paper: #f2ebdc;
   --surface: #fffbf3;

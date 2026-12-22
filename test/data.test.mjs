@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { bundle as b, root, ARABIC, textFiles, arabicSentence, arabicLabel, pair } from './helpers.mjs';
+import { bundle as b, root, ARABIC, textFiles, arabicSentence, arabicLabel, badComma, pair } from './helpers.mjs';
 
 test('bundle is generated from data/src and passes the build checks', () => {
   const r = spawnSync(process.execPath, [join(root, 'scripts/build.mjs'), '--check'], { encoding: 'utf8' });
@@ -108,8 +108,7 @@ test('UI strings exist in both languages and Arabic follows the rules', () => {
     if (k === 'lang.switch' || k === 'lang.switchLabel') continue;
     pair(v.en, v.ar, k);
     if (!ARABIC.test(v.ar)) continue;
-    if (v.ar.trim().endsWith('.')) { assert.ok(!/[،؛]/.test(v.ar), `${k}: no Arabic comma`); assert.ok(!/[,;]/.test(v.ar), `${k}: no Latin comma`); }
-    else if (v.ar.trim().endsWith('؟')) { assert.ok(!/[،؛,;]/.test(v.ar), `${k}: no commas`); }
+    if (/[.؟]$/.test(v.ar.trim())) { assert.ok(!badComma(v.ar), `${k}: spacing of a comma`); assert.ok(!/[,;]/.test(v.ar), `${k}: no Latin comma`); }
     else arabicLabel(v.ar, k);
   }
 });

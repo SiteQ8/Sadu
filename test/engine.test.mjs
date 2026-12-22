@@ -74,7 +74,7 @@ test('crosswalk resolves references and the reverse lookup derives the other fra
 test('search finds areas by id and by words in both languages', () => {
   assert.ok(core.searchAreas(b, 'crb:5.6.1').some((a) => a.id === 'crb:5.6.1'));
   assert.ok(core.searchAreas(b, 'phishing').some((a) => a.id === 'crb:4.5.2'));
-  assert.ok(core.searchAreas(b, 'التَّشفير').some((a) => a.id === 'crb:5.7.1'), 'diacritics are folded');
+  assert.ok(core.searchAreas(b, 'الت\u064E\u0651شفير').some((a) => a.id === 'crb:5.7.1'), 'diacritics are folded');
   assert.deepEqual(core.searchAreas(b, 'phishing', { baseline: 'orb' }), []);
   assert.deepEqual(core.searchAreas(b, ''), []);
 });

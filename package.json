@@ -1,7 +1,7 @@
 {
   "name": "sadu",
   "version": "1.0.0",
-  "description": "Sadu: a bilingual working register for the CBK Cyber and Operational Resilience Framework (CORF v1.0) woven to ISO 27001, PCI DSS v4.0.1 and SWIFT CSCF v2026, with an MCP server",
+  "description": "Sadu: a bilingual working register for the CBK Cyber and Operational Resilience Framework (CORF v1.0), mapped to ISO 27001, PCI DSS v4.0.1 and SWIFT CSCF v2026, with an MCP server",
   "type": "module",
   "bin": { "sadu": "mcp/server.mjs" },
   "scripts": {
