@@ -1,21 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="Sadu">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Sadu | سدو
 
-# Sadu | سدو
+<!-- film -->
+![Ten seconds of Sadu: the controls on remote access are marked, and the readiness and the report follow](docs/about/flow-en.gif)
+
+Assess your bank against the Central Bank of Kuwait’s resilience framework, control by control, through to the report.
+
+**[Open it](https://sadu.3li.info/)** | [How it works](https://sadu.3li.info/about/en/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
 A working register for the Cyber and Operational Resilience Framework of the Central Bank of Kuwait (CORF v1.0), mapped to ISO 27001, PCI DSS v4.0.1 and SWIFT CSCF v2026. It runs in the browser in Arabic and English, and comes with an MCP server.
-
-سجل عمل لإطار المرونة السيبرانية والتشغيلية الصادر عن بنك الكويت المركزي، ومعه ما يقابله في ISO 27001 وPCI DSS وSWIFT CSCF، بالعربية والإنجليزية.
-
-Open it at **https://sadu.3li.info**
-
-![The register in Arabic with a sample assessment](media/register-ar.png)
 
 ## What it holds
 
@@ -106,44 +99,36 @@ Sadu is the weaving of Kuwait's Bedouin: geometric bands of red, black and white
 - PCI Security Standards Council document library: https://www.pcisecuritystandards.org/document_library/
 - Swift Customer Security Programme: https://www.swift.com/myswift/customer-security-programme-csp
 
-Sadu is for learning and self assessment. It is not affiliated with or endorsed by the Central Bank of Kuwait, PCI SSC, Swift or ISO, and it does not replace the official documents or an independent assessment.
+Sadu is for learning and self-assessment. It is not affiliated with or endorsed by the Central Bank of Kuwait, PCI SSC, Swift or ISO, and it does not replace the official documents or an independent assessment.
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-Sadu is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+My textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), explains the framework and its counterparts in chapter 4 and its recovery requirements in chapter 23. When the central bank issues a new version I update the register first and then check both chapters against it.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When the central bank issues a new version of the framework the register is updated first, and the chapters are then checked against it. It adds:
-
-- How the framework lines up with ISO 27001, PCI DSS and SWIFT (chapter 4, Laws, Regulations, and Standards)
-- The requirements of the Central Bank of Kuwait, control by control (chapter 17, Financial Services Security)
-- Operational resilience and recovery in the financial sector (chapter 23, Cyber Resilience and National Strategy)
-
-The [About page](https://sadu.3li.info/about/en/) shows where each of these lands in the book.
+Sadu is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+![عشر ثوان من سدو، بند الوصول عن بعد تحدد حالة ضوابطه فتتغير الجاهزية ويمتلئ التقرير](docs/about/flow.gif)
 
-سدو سجل عمل بالعربية والإنجليزية لإطار المرونة السيبرانية والتشغيلية الصادر عن بنك الكويت المركزي.
+قيم بنكك على إطار المرونة السيبرانية والتشغيلية، ضابطا ضابطا حتى التقرير.
 
-أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+**[افتحها](https://sadu.3li.info/)** | [شرحها](https://sadu.3li.info/about/)
+<!-- /film-ar -->
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-حين يصدر البنك المركزي نسخة جديدة من الإطار يحدث السجل أولا، ثم تراجع عليه فصول الكتاب.
+فصل الحوكمة في كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) يشرح الإطار وما يقابله، وفصل استمرارية الأعمال يشرح متطلبات التعافي، وحين يصدر البنك نسخة جديدة أحدث السجل أولا ثم أراجع عليه الفصلين.
 
-- متطلبات بنك الكويت المركزي مرتبة ضابطا ضابطا (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- مقابلة الإطار مع ISO 27001 ومعيار PCI DSS وضوابط SWIFT (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- متطلبات المرونة التشغيلية والتعافي في القطاع المالي (الفصل 16، استمرارية الأعمال والتعافي من الكوارث)
-
-في [صفحة عن الأداة](https://sadu.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+سدو من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

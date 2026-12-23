@@ -4,8 +4,8 @@
   "ar": "سدو"
  },
  "app.tagline": {
-  "en": "A working register for the CBK Cyber and Operational Resilience Framework, mapped to ISO 27001, PCI DSS and SWIFT CSCF",
-  "ar": "سجل عمل لإطار المرونة السيبرانية والتشغيلية الصادر عن بنك الكويت المركزي، ومعه ما يقابله في ISO 27001 وPCI DSS وSWIFT CSCF"
+  "en": "A working register for the CBK Cyber and Operational Resilience Framework, mapped to ISO 27001, PCI DSS and SWIFT CSCF",
+  "ar": "سجل عمل لإطار المرونة السيبرانية والتشغيلية الصادر عن بنك الكويت المركزي، ومعه ما يقابله في ISO 27001 وPCI DSS وSWIFT CSCF"
  },
  "mast.source": {
   "en": "CORF version 1.0 of 3 December 2025: 27 domains and 875 controls in three baselines. What you write stays in this browser.",
@@ -88,7 +88,7 @@
   "ar": "النضج"
  },
  "maturity.hint": {
-  "en": "CBK assesses each sub-domain on a five level maturity scale",
+  "en": "CBK assesses each sub-domain on a five-level maturity scale",
   "ar": "يقيم بنك الكويت المركزي نضج كل مجال فرعي على مقياس من خمسة مستويات"
  },
  "maturity.unset": {
@@ -127,9 +127,17 @@
   "en": "Readiness by baseline",
   "ar": "الجاهزية بحسب المجموعة"
  },
- "readiness.byDomain": {
-  "en": "Readiness by domain",
-  "ar": "الجاهزية بحسب المجال"
+ "readiness.byDomain.crb": {
+  "en": "Readiness by domain, cyber baseline",
+  "ar": "الجاهزية بحسب مجالات المجموعة السيبرانية"
+ },
+ "readiness.byDomain.orb": {
+  "en": "Readiness by domain, operational baseline",
+  "ar": "الجاهزية بحسب مجالات المجموعة التشغيلية"
+ },
+ "readiness.byDomain.tprm": {
+  "en": "Readiness by domain, third-party baseline",
+  "ar": "الجاهزية بحسب مجالات الأطراف الخارجية"
  },
  "readiness.more": {
   "en": "Readiness by baseline and by domain",
@@ -138,6 +146,10 @@
  "readiness.assessed": {
   "en": "{n} of {total} controls assessed",
   "ar": "قيمت {n} من {total} ضابطا"
+ },
+ "of": {
+  "en": "{a} of {b}",
+  "ar": "{a} من {b}"
  },
  "readiness.maturityAvg": {
   "en": "Average maturity",
@@ -183,6 +195,10 @@
   "en": "Control area",
   "ar": "البند"
  },
+ "register.control": {
+  "en": "Control",
+  "ar": "الضابط"
+ },
  "register.page": {
   "en": "Page {p} of the CBK document",
   "ar": "الصفحة {p} من وثيقة البنك"
@@ -227,6 +243,10 @@
   "en": "Not assessed",
   "ar": "لم يقيم بعد"
  },
+ "filter.label": {
+  "en": "Filter by state",
+  "ar": "التصفية بحسب الحالة"
+ },
  "note.add": {
   "en": "Note",
   "ar": "ملاحظة"
@@ -262,6 +282,10 @@
  "soa.count": {
   "en": "{a} applicable and {n} not applicable, of {t} sub-domains",
   "ar": "المنطبق {a} وغير المنطبق {n}، من {t} مجالا فرعيا"
+ },
+ "soa.pair": {
+  "en": "applicable, {n} not applicable",
+  "ar": "منطبق، و{n} غير منطبق"
  },
  "cw.title": {
   "en": "Crosswalk to international standards",
@@ -312,8 +336,8 @@
   "ar": "المراجع"
  },
  "fw.intro": {
-  "en": "The three frameworks the register is matched to, in the order of their numbers, each with a short description in our own words.",
-  "ar": "الأطر الثلاثة التي يقابلها السجل، مرتبة بأرقامها، ومع كل منها وصف قصير بصياغتنا."
+  "en": "The three frameworks the register is matched to, in the order of their numbers and described in our own words. Beside each number is how many areas of the CBK framework match it.",
+  "ar": "الأطر الثلاثة التي يقابلها السجل، مرتبة بأرقامها وموصوفة بصياغتنا، وأمام كل رقم عدد البنود التي تقابله في إطار البنك المركزي."
  },
  "fw.mandatory": {
   "en": "Mandatory",
@@ -323,9 +347,21 @@
   "en": "Advisory",
   "ar": "استشاري"
  },
- "fw.mappedTo": {
-  "en": "Matches {n} CORF areas",
-  "ar": "يقابله {n} من بنود CORF"
+ "fw.match.one": {
+  "en": "One matching area",
+  "ar": "يقابله بند واحد"
+ },
+ "fw.match.two": {
+  "en": "Two matching areas",
+  "ar": "يقابله بندان"
+ },
+ "fw.match.few": {
+  "en": "{n} matching areas",
+  "ar": "يقابله {n} بنود"
+ },
+ "fw.match.many": {
+  "en": "{n} matching areas",
+  "ar": "يقابله {n} بندا"
  },
  "report.title": {
   "en": "Readiness report",
@@ -359,6 +395,10 @@
   "en": "Control areas with the most controls not implemented",
   "ar": "البنود التي فيها أكبر عدد من الضوابط غير المطبقة"
  },
+ "report.noGaps": {
+  "en": "No gaps recorded so far",
+  "ar": "لم تسجل فجوات حتى الآن"
+ },
  "about.title": {
   "en": "About Sadu",
   "ar": "عن سدو"
@@ -368,15 +408,19 @@
   "ar": "سدو سجل عمل لإطار المرونة السيبرانية والتشغيلية الذي أصدره بنك الكويت المركزي في 3 ديسمبر 2025، وفيه مجموعات الضوابط الثلاث كلها، فتحدد حالة كل ضابط، وتقيم نضج كل مجال فرعي على مقياس البنك، وترى ما يقابل كل بند في ISO 27001 وPCI DSS وSWIFT CSCF."
  },
  "about.how": {
-  "en": "An implemented control counts in full, a partly implemented one as half, and one that does not apply is left out. Readiness adds up from control area to sub-domain, domain, baseline and overall. Each sub-domain carries the maturity level you choose on the five level CBK scale.",
-  "ar": "يحسب الضابط المطبق كاملا والمطبق جزئيا نصفا، ولا يدخل غير المنطبق في الحساب، ثم تجمع الجاهزية من البند إلى المجال الفرعي فالمجال فالمجموعة حتى الإجمالي، ولكل مجال فرعي مستوى النضج الذي تختاره على مقياس البنك ذي المستويات الخمسة."
+  "en": "Readiness covers only the controls you have assessed. An implemented one counts in full, a partly implemented one as half, and one that does not apply is left out. Readiness adds up from control area to sub-domain, domain, baseline and overall. Each sub-domain carries the maturity level you choose on the five-level CBK scale.",
+  "ar": "تحسب الجاهزية من الضوابط التي قيمتها وحدها، فيحسب المطبق منها كاملا والمطبق جزئيا نصفا، ولا يدخل غير المنطبق في الحساب، ثم تجمع الجاهزية من البند إلى المجال الفرعي فالمجال فالمجموعة حتى الإجمالي، ولكل مجال فرعي مستوى النضج الذي تختاره على مقياس البنك ذي المستويات الخمسة."
  },
  "about.source": {
   "en": "The framework belongs to the Central Bank of Kuwait. Control numbers, titles and page numbers come from its official document. The summaries, the Arabic text and the crosswalk are our own work, and the crosswalk is not an official mapping by any of these bodies.",
   "ar": "الإطار ملك لبنك الكويت المركزي، وأرقام الضوابط والعناوين وأرقام الصفحات من وثيقته الرسمية، أما الملخصات والنص العربي والمقابلة فمن عملنا، والمقابلة ليست رسمية ولم تصدرها أي جهة من هذه الجهات."
  },
+ "about.counts": {
+  "en": "The summary in the CBK document states 200 control areas and 876 controls while its body lists 199 and 875. The register follows the body.",
+  "ar": "يذكر ملخص وثيقة البنك 200 بند و876 ضابطا، بينما في متنها 199 و875، والسجل يتبع المتن."
+ },
  "about.disclaimer": {
-  "en": "Sadu is an independent tool for learning and self assessment. It is not affiliated with or endorsed by the Central Bank of Kuwait, PCI SSC, Swift or ISO, and it does not replace the official documents or an independent assessment.",
+  "en": "Sadu is an independent tool for learning and self-assessment. It is not affiliated with or endorsed by the Central Bank of Kuwait, PCI SSC, Swift or ISO, and it does not replace the official documents or an independent assessment.",
   "ar": "سدو أداة مستقلة للتعلم والتقييم الذاتي، ولا صلة لها ببنك الكويت المركزي أو PCI SSC أو Swift أو ISO، ولم تعتمدها أي جهة منها، ولا تغني عن الوثائق الرسمية، ولا عن التقييم المستقل."
  },
  "about.nameTitle": {
@@ -384,8 +428,8 @@
   "ar": "عن الاسم"
  },
  "about.name": {
-  "en": "Sadu is the weaving of Kuwait's Bedouin, geometric bands of red, black and white worked on a ground loom, where warp and weft cross. In the register the controls of the central bank cross the international standards in the same way.",
-  "ar": "السدو نسيج أهل البادية في الكويت، يحاك على النول بخطوط هندسية حمراء وسوداء وبيضاء، وتلتقي فيه خيوط السدى بخيوط اللحمة، كما تلتقي هنا ضوابط البنك المركزي بالمعايير الدولية."
+  "en": "Sadu is the weaving of Kuwait's Bedouin, and the tool takes its name from it.",
+  "ar": "السدو نسيج أهل البادية في الكويت، ومنه أخذت الأداة اسمها."
  },
  "about.mcp": {
   "en": "Sadu comes with an MCP server. An assistant that supports the protocol can read the register, search it, follow the crosswalk in any direction and score a saved assessment by the rules the site uses.",
@@ -458,10 +502,6 @@
  "action.importFailed": {
   "en": "That file is not a Sadu assessment",
   "ar": "هذا الملف ليس تقييما من سدو"
- },
- "source.line": {
-  "en": "Source",
-  "ar": "المصدر"
  },
  "col.band": {
   "en": "Band",

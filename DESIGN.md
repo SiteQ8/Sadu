@@ -4,38 +4,40 @@ What to keep when you change the look of the register. The values live at the to
 
 ## Colour
 
-The palette is the wool of the loom. Red goes on the figures and on one control, black is for the pressed state of a switch, and everything else stays quiet.
+Black on white and light grey. The red of the mark belongs to the name and to nothing else, and the other colours only say the state of a control.
 
 | Use | Light | Dark |
 |---|---|---|
-| Page | `#f2ebdc` | `#17120f` |
-| Card | `#fffbf3` | `#211a16` |
-| Text | `#1e1915` | `#f1e9dc` |
-| Red | `#9b2c2c` | `#e0736a` |
-| Implemented | `#2e7d4f` | `#6bc48f` |
-| Partially implemented | `#8f5e10` | `#d9a94a` |
-| Not implemented | `#a63a2c` | `#e88b77` |
-| Not applicable | `#665d4f` | `#a39a86` |
+| Page | `#f6f7f5` | `#0f141a` |
+| Card | `#ffffff` | `#161d25` |
+| Text, bars, the pressed side of a switch | `#161a19` | `#e9eef3` |
+| The name | `#8c1d18` | `#ffffff` |
+| Implemented | `#1b6847` | `#82cfa7` |
+| Partially implemented | `#80580d` | `#dcb665` |
+| Not implemented | `#a8241b` | `#f0914a` |
+| Not applicable | `#57615c` | `#9eabb8` |
 
-The four state colours belong to control rows only. Text on them comes from `--on-status`, white in the light theme and near black in the dark one, so it stays readable in both.
+The four state colours belong to control rows only: the pressed button carries the colour, and a bar at the edge of the row repeats it. A row is never tinted. Text on them comes from `--on-status`, white in the light theme and near black in the dark one, so it stays readable in both.
 
 ## Type and spacing
 
-- One typeface, Readex Pro, for Arabic and Latin.
-- Sizes: 12, 13, 15, 17, 20, 24, 28 and 32 pixels. 32 is kept for the overall readiness figure.
+- Almarai for Arabic and Libre Franklin for Latin, the faces of the page under `about/`. The files and their licence are in `docs/about/fonts`.
+- Sizes: 13, 14, 15, 17, 20, 24, 30 and 32 pixels. 32 is kept for the overall readiness figure.
 - Spacing: 4, 8, 12, 16, 24, 32, 48 and 64 pixels.
-- Corners: 12 pixels for cards, 8 for controls, full for chips.
+- Corners: square for cards, 2 pixels for what can be pressed.
 - Arabic lines are set at 1.7 and English at 1.5.
-- Two figures side by side, such as 11 / 875, read from left to right in both languages.
+- Two figures that belong together are joined by a word, 11 of 875 and «11 من 875», so they read the right way in both directions.
 
 ## Layout
 
 - Arabic comes first and the page runs from right to left. English mirrors it.
 - The summary is on top, then the search, then the list of domains beside the register.
-- Under 900 pixels the list of domains becomes a row of buttons and the summary cells sit two by two. Under 480 the four state buttons do the same.
+- Lists of the same kind of row, such as the statement of applicability and the crosswalk, are one card with a rule between the rows.
+- The tags that name a reference are all of one grey. An advisory control has a dashed edge.
+- Under 900 pixels the list of domains moves above the register and the summary cells sit two by two. Under 480 the four state buttons do the same, and under 640 each row of the report becomes a small block with its own labels.
 
 ## Rules
 
-- The woven band at the top of the page and of the notice is the only ornament.
-- No gradients, and no shadows except under the notice and the message at the foot of the screen.
+- One black line at the top of the page and of the notice, and no other ornament.
+- No gradients and no shadows.
 - Movement is short, and it stops for visitors who ask for less motion.

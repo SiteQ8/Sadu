@@ -11,7 +11,7 @@ const run = (args, label) => {
   return r;
 };
 run([join(root, 'scripts/build.mjs')], 'build');
-for (const f of ['docs/.nojekyll', 'docs/CNAME', 'docs/robots.txt', 'docs/sitemap.xml', 'docs/data/bundle.json', 'docs/favicon.svg', 'docs/og.png', 'docs/fonts/OFL.txt', 'LICENSE', 'NOTICE.md', 'README.md', 'package.json']) {
+for (const f of ['docs/.nojekyll', 'docs/CNAME', 'docs/robots.txt', 'docs/sitemap.xml', 'docs/data/bundle.json', 'docs/favicon.svg', 'docs/og.png', 'docs/about/fonts/OFL.txt', 'LICENSE', 'NOTICE.md', 'README.md', 'package.json']) {
   if (!existsSync(join(root, f))) problems.push(`missing ${f}`);
 }
 if (existsSync(join(root, 'docs/data/bundle.json'))) {

@@ -13,4 +13,4 @@ The crosswalk between these frameworks is this project's own analysis and is not
 
 ## Third-party assets
 
-- Readex Pro typeface, licensed under the SIL Open Font License 1.1. See docs/fonts/OFL.txt.
+- The typefaces Almarai, Libre Franklin and Roboto Mono, licensed under the SIL Open Font License 1.1. See docs/about/fonts/OFL.txt.
