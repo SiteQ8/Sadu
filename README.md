@@ -45,7 +45,7 @@ Everything stays in the browser. Nothing is sent anywhere.
 
 ## The data
 
-- **Structure.** Baselines, domains, sub-domains, control areas, control numbers and page numbers follow the official CBK document. Its own summary states 200 control areas and 876 controls while its body lists 199 and 875. The register follows the body and says so.
+- **Structure.** Baselines, domains, sub-domains, control areas, control numbers and page numbers follow the official CBK document. The figures in its own summary tables add up to 200 control areas and 876 controls, while its body lists 199 and 875. The register follows the body.
 - **Summaries, Arabic text and crosswalk.** These are our own words and analysis, not the official text and not an official mapping by CBK, PCI SSC, Swift or ISO. The page number of the official text is shown on every area.
 - **SWIFT CSCF v2026** has 32 controls, 26 mandatory and 6 advisory (2.5A, 2.11A, 5.3A, 6.5A, 7.3A, 7.4A). 2.4 Back Office Data Flow Security is mandatory from this version. Status can vary by architecture type.
 - **PCI DSS v4.0.1** is held as 12 requirements and 63 requirement groups, and **ISO/IEC 27001:2022** as 4 themes and 93 Annex A controls.
