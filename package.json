@@ -1,19 +1,19 @@
 {
   "name": "sadu",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Sadu: a bilingual working register for the CBK Cyber and Operational Resilience Framework (CORF v1.0), mapped to ISO 27001, PCI DSS v4.0.1 and SWIFT CSCF v2026, with an MCP server",
   "type": "module",
   "bin": { "sadu": "mcp/server.mjs" },
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
-    "test": "node --test test/data.test.mjs test/engine.test.mjs test/mcp.test.mjs test/site.test.mjs",
+    "test": "node --test test/data.test.mjs test/engine.test.mjs test/assessment.test.mjs test/mcp.test.mjs test/site.test.mjs",
     "preflight": "node scripts/preflight.mjs",
     "mcp": "node mcp/server.mjs",
     "selftest": "node mcp/server.mjs --selftest",
     "start": "node mcp/server.mjs"
   },
-  "files": ["mcp/", "docs/assets/core.js", "docs/data/bundle.json", "README.md", "LICENSE", "NOTICE.md"],
+  "files": ["mcp/", "docs/assets/core.js", "docs/assets/assessment.js", "docs/data/bundle.json", "README.md", "LICENSE", "NOTICE.md"],
   "engines": { "node": ">=18" },
   "author": "Ali AlEnezi",
   "license": "MIT",

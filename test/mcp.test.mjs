@@ -30,12 +30,12 @@ test('mcp answers a JSON-RPC session over stdio', () => {
   const byId = new Map(lines.map((m) => [m.id, m]));
   assert.equal(byId.get(1).result.protocolVersion, '2025-06-18');
   assert.equal(byId.get(1).result.serverInfo.name, 'sadu');
-  assert.equal(byId.get(2).result.tools.length, 12, 'twelve tools listed');
+  assert.equal(byId.get(2).result.tools.length, 13, 'thirteen tools listed');
   for (const t of byId.get(2).result.tools) assert.equal(t.annotations.readOnlyHint, true, `${t.name} read-only`);
   const ga = byId.get(3).result;
   assert.equal(ga.structuredContent.id, 'tprm:9.1.1');
   assert.ok(/[\u0600-\u06FF]/.test(ga.structuredContent.title), 'Arabic title returned');
-  assert.equal(byId.get(4).result.structuredContent.overall.readiness, 100);
+  assert.equal(byId.get(4).result.structuredContent.overall.counts.implemented, 1);
   assert.equal(byId.get(5).result.isError, true);
   assert.equal(byId.get(6).error.code, -32601);
 });
@@ -44,6 +44,6 @@ test('README documents every tool by name', () => {
   const readme = readFileSync(join(root, 'README.md'), 'utf8');
   const src = readFileSync(SERVER, 'utf8');
   const names = [...src.matchAll(/name: '(corf_[a-z_]+)'/g)].map((m) => m[1]);
-  assert.equal(new Set(names).size, 12);
+  assert.equal(new Set(names).size, 13);
   for (const n of names) assert.ok(readme.includes(n), `README mentions ${n}`);
 });

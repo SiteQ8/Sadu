@@ -2,6 +2,10 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { deflateRawSync } from 'node:zlib';
+import { sheets } from '../docs/assets/assessment.js';
+import { sample } from '../docs/assets/sample.js';
+import { buildXlsx } from '../docs/assets/xlsx.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (name) => JSON.parse(readFileSync(join(root, 'data', 'src', name), 'utf8'));
@@ -18,6 +22,7 @@ const swift = src('swift.json');
 const crosswalk = src('crosswalk.json');
 const sources = src('sources.json');
 const ui = src('ui.json');
+const assessment = src('assessment.json');
 
 const BASELINE_AR = {
   crb: 'الضوابط الأساسية للمرونة السيبرانية',
@@ -88,10 +93,19 @@ for (const [id, m] of Object.entries(crosswalk.map)) {
   if (!(m.iso || []).length) fail(`crosswalk ${id}: no ISO reference`);
 }
 
+// The assessment file: known sub-domains behind every question, and an example of evidence for every sub-domain.
+const subIds = new Set(corf.subdomains.map((s) => s.id));
+const domIds = new Set(corf.domains.map((d) => d.id));
+if (assessment.entities.length !== 7) fail(`the framework lists 7 kinds of regulated entity, got ${assessment.entities.length}`);
+if (assessment.grounds.length !== 3) fail(`the framework gives 3 grounds for leaving a sub-domain out, got ${assessment.grounds.length}`);
+for (const q of assessment.questions) for (const s of q.subs) if (!subIds.has(s)) fail(`question ${q.id} names an unknown sub-domain ${s}`);
+for (const k of Object.keys(assessment.proof)) if (!subIds.has(k) && !domIds.has(k)) fail(`evidence example for an unknown id ${k}`);
+for (const s of corf.subdomains) if (!assessment.proof[s.id] && !assessment.proof[s.domain]) fail(`no example of evidence for ${s.id}`);
+
 // UI keys are bilingual.
 for (const [k, v] of Object.entries(ui)) if (!v || typeof v.en !== 'string' || typeof v.ar !== 'string') fail(`ui key ${k} is not bilingual`);
 
-const bundle = { schema: project.schema, project, corf, counts, iso, pci, swift, crosswalk, sources, ui };
+const bundle = { schema: project.schema, project, corf, counts, iso, pci, swift, crosswalk, assessment, sources, ui };
 
 if (errors.length) {
   console.error(`Build failed with ${errors.length} problem(s):`);
@@ -103,5 +117,10 @@ if (!check) {
   const out = join(root, 'docs', 'data', 'bundle.json');
   writeFileSync(out, JSON.stringify(bundle));
   console.log(`bundle written: ${out} (${Math.round(readFileSync(out).length / 1024)} KB)`);
+  // The file of the invented company, for the page about the tool. Its date is fixed, so it changes only when the tool does.
+  for (const lang of ['ar', 'en']) {
+    const bytes = await buildXlsx(sheets(bundle, sample(bundle, lang), lang, '2026-12-24'), { deflate: (x) => deflateRawSync(x, { level: 9 }), title: ui['file.title'][lang] });
+    writeFileSync(join(root, 'docs', 'about', `sadu-example-${lang}.xlsx`), bytes);
+  }
 }
 console.log(`ok: ${counts.baselines} baselines, ${counts.domains} domains, ${counts.subdomains} sub-domains, ${counts.areas} areas, ${counts.controls} controls; ISO ${iso.controls.length}, PCI ${pci.requirements.length}+${pci.groups.length}, SWIFT ${swift.controls.length} (${mand} mandatory)`);

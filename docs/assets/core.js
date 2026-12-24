@@ -2,24 +2,20 @@
 
 export const SCHEMA = 'sadu/1';
 export const STATUSES = ['implemented', 'partial', 'not_implemented', 'not_applicable'];
-export const SCORE = { implemented: 1, partial: 0.5, not_implemented: 0 };
 export const MATURITY = [1, 2, 3, 4, 5];
 export const SOA = ['applicable', 'not_applicable'];
+export const GROUNDS = ['service', 'group', 'law'];
+export const ENTITY_DATES = ['approved', 'contract'];
 export const FRAMEWORKS = ['iso', 'pci', 'swift'];
+// From this level up, the framework asks for every applicable control of the sub-domain to be in place (chapter 3, section 5.2.2).
+export const FULL_FROM = 3;
 
-// Four levels of readiness, over the controls that apply and have been assessed.
-export const BANDS = [
-  { id: 'low', min: 0 },
-  { id: 'fair', min: 30 },
-  { id: 'good', min: 60 },
-  { id: 'high', min: 85 },
-];
-
-export function band(pct) {
-  if (pct == null) return null;
-  let hit = BANDS[0];
-  for (const b of BANDS) if (pct >= b.min) hit = b;
-  return hit.id;
+// A share as a whole percentage. 100 is kept for the last control, and 0 for none at all.
+export function whole(share) {
+  if (share == null) return null;
+  if (share > 0 && share < 0.01) return 1;
+  if (share < 1 && share > 0.99) return 99;
+  return Math.round(share * 100);
 }
 
 export function arabicFold(s) {
@@ -108,7 +104,13 @@ export function allControls(b) {
 }
 
 export function emptyAssessment() {
-  return { schema: SCHEMA, status: {}, notes: {}, maturity: {}, soa: {}, soaNotes: {} };
+  return { schema: SCHEMA, status: {}, notes: {}, maturity: {}, soa: {}, soaNotes: {}, soaGround: {}, evidence: {}, why: {}, improve: {}, entity: {}, services: {} };
+}
+
+export function isDate(v) {
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const d = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
 }
 
 // Keep only known ids and valid values. Drop everything else.
@@ -120,58 +122,85 @@ export function validateAssessment(b, input) {
   for (const [id, v] of Object.entries(src.notes || {})) if (ix.controls.has(id) && typeof v === 'string' && v.trim()) out.notes[id] = v.slice(0, 2000);
   for (const [id, v] of Object.entries(src.maturity || {})) { const n = Number(v); if (ix.subdomains.has(id) && MATURITY.includes(n)) out.maturity[id] = n; }
   for (const [id, v] of Object.entries(src.soa || {})) if (ix.subdomains.has(id) && SOA.includes(v)) out.soa[id] = v;
-  for (const [id, v] of Object.entries(src.soaNotes || {})) if (ix.subdomains.has(id) && typeof v === 'string' && v.trim()) out.soaNotes[id] = v.slice(0, 2000);
+  for (const key of ['soaNotes', 'why', 'improve']) {
+    for (const [id, v] of Object.entries(src[key] || {})) if (ix.subdomains.has(id) && typeof v === 'string' && v.trim()) out[key][id] = v.slice(0, 2000);
+  }
+  for (const [id, v] of Object.entries(src.soaGround || {})) if (ix.subdomains.has(id) && GROUNDS.includes(v)) out.soaGround[id] = v;
+  for (const [id, v] of Object.entries(src.evidence || {})) {
+    if (!ix.controls.has(id) || !v || typeof v !== 'object') continue;
+    const e = {};
+    for (const k of ['design', 'effect', 'owner']) if (typeof v[k] === 'string' && v[k].trim()) e[k] = v[k].slice(0, 1000);
+    if (v.exempt === true) e.exempt = true;
+    if (Object.keys(e).length) out.evidence[id] = e;
+  }
+  const who = src.entity || {};
+  for (const k of ['name', 'assessor']) if (typeof who[k] === 'string' && who[k].trim()) out.entity[k] = who[k].slice(0, 200);
+  if (b.assessment.entities.some((x) => x.id === who.type)) out.entity.type = who.type;
+  if (/^20\d{2}$/.test(String(who.year || ''))) out.entity.year = String(who.year);
+  for (const k of ENTITY_DATES) if (isDate(who[k])) out.entity[k] = who[k];
+  for (const q of b.assessment.questions) { const v = (src.services || {})[q.id]; if (v === 'yes' || v === 'no') out.services[q.id] = v; }
   return out;
 }
 
-export function rollup(ids, status) {
-  let applicable = 0;
-  let scoreSum = 0;
+// A control has its evidence when both tests of the framework can be answered: how it is designed, and that it works.
+export const proven = (e) => Boolean(e && e.design && e.design.trim() && e.effect && e.effect.trim());
+
+// Compliance as the framework counts it (chapter 3, section 5.2.1): a control is in place or it is not. One that is only partly
+// in place does not count, and neither does one not assessed yet. What does not apply is left out.
+export function rollup(ids, status, evidence = {}) {
   const counts = { implemented: 0, partial: 0, not_implemented: 0, not_applicable: 0, unset: 0 };
+  let withProof = 0;
   for (const id of ids) {
     const s = status[id] || 'unset';
     counts[s] += 1;
-    if (s === 'unset' || s === 'not_applicable') continue;
-    applicable += 1;
-    scoreSum += SCORE[s];
+    if (s === 'implemented' && proven(evidence[id])) withProof += 1;
   }
-  const pct = applicable > 0 ? Math.round((scoreSum / applicable) * 100) : null;
-  return { total: ids.length, assessed: applicable + counts.not_applicable, applicable, counts, readiness: pct, band: band(pct) };
+  const applicable = ids.length - counts.not_applicable;
+  const share = applicable ? counts.implemented / applicable : null;
+  const provenShare = applicable ? withProof / applicable : null;
+  return { total: ids.length, assessed: ids.length - counts.unset, applicable, counts, proven: withProof, share, provenShare, compliance: whole(share), provenCompliance: whole(provenShare) };
 }
 
-function avgMaturity(subIds, maturity) {
-  const vals = subIds.map((s) => maturity[s]).filter((v) => v);
-  if (!vals.length) return null;
-  return Math.round((vals.reduce((a, v) => a + v, 0) / vals.length) * 10) / 10;
-}
+const mean = (list) => (list.length ? list.reduce((a, v) => a + v, 0) / list.length : null);
+const oneDecimal = (v) => (v == null ? null : Math.round(v * 10) / 10);
 
-// Full evaluation: readiness per area, sub-domain, domain and baseline plus overall, with maturity and SoA rollups.
+// Full evaluation. A domain pools the controls of its sub-domains, and a baseline and the whole take the average of their domains.
+// Maturity is averaged over the sub-domains of a domain, then over the domains.
 export function evaluate(b, input) {
   const clean = validateAssessment(b, input);
   const ix = indexBundle(b);
   // Controls under a sub-domain excluded in the statement of applicability count as not applicable.
   const st = { ...clean.status };
   for (const [subId, mark] of Object.entries(clean.soa)) if (mark === 'not_applicable') for (const id of controlsOfSub(b, subId)) st[id] = 'not_applicable';
+  const roll = (ids) => rollup(ids, st, clean.evidence);
+  const names = (x) => ({ title_en: x.title_en, title_ar: x.title_ar });
   const subdomains = b.corf.subdomains.map((s) => {
-    const ids = controlsOfSub(b, s.id);
-    return { id: s.id, ref: s.ref, baseline: s.baseline, domain: s.domain, title_en: s.title_en, title_ar: s.title_ar, maturity: clean.maturity[s.id] || null, soa: clean.soa[s.id] || null, ...rollup(ids, st) };
+    const r = roll(controlsOfSub(b, s.id));
+    const level = r.applicable ? clean.maturity[s.id] || null : null;
+    const held = Boolean(level && level >= FULL_FROM && r.share < 1);
+    return { id: s.id, ref: s.ref, baseline: s.baseline, domain: s.domain, page: s.page, ...names(s), maturity: level, counted: held ? FULL_FROM - 1 : level, held, soa: clean.soa[s.id] || null, ...r };
   });
   const subMap = new Map(subdomains.map((s) => [s.id, s]));
   const domains = b.corf.domains.map((d) => {
-    const subs = (ix.subsByDomain.get(d.id) || []).map((s) => s.id);
-    return { id: d.id, ref: d.ref, baseline: d.baseline, title_en: d.title_en, title_ar: d.title_ar, maturity: avgMaturity(subs, clean.maturity), ...rollup(controlsOfDomain(b, d.id), st) };
+    const level = mean((ix.subsByDomain.get(d.id) || []).map((s) => subMap.get(s.id).counted).filter(Boolean));
+    return { id: d.id, ref: d.ref, baseline: d.baseline, ...names(d), level, maturity: oneDecimal(level), ...roll(controlsOfDomain(b, d.id)) };
   });
-  const baselines = b.corf.baselines.map((x) => {
-    const subs = b.corf.subdomains.filter((s) => s.baseline === x.id).map((s) => s.id);
-    return { id: x.id, title_en: x.title_en, title_ar: x.title_ar, maturity: avgMaturity(subs, clean.maturity), ...rollup(controlsOfBaseline(b, x.id), st) };
-  });
-  const areas = b.corf.areas.map((a) => ({ id: a.id, ref: a.ref, baseline: a.baseline, subdomain: a.subdomain, title_en: a.title_en, title_ar: a.title_ar, ...rollup(controlsOfArea(b, a.id), st) }));
+  // The figures of several domains: the counts add up, and the percentages and the levels are averaged.
+  const together = (list, ids) => {
+    const r = roll(ids);
+    const share = mean(list.map((d) => d.share).filter((v) => v != null));
+    const provenShare = mean(list.map((d) => d.provenShare).filter((v) => v != null));
+    return { ...r, share, provenShare, compliance: whole(share), provenCompliance: whole(provenShare), maturity: oneDecimal(mean(list.map((d) => d.level).filter((v) => v != null))) };
+  };
+  const baselines = b.corf.baselines.map((x) => ({ id: x.id, ...names(x), ...together(domains.filter((d) => d.baseline === x.id), controlsOfBaseline(b, x.id)) }));
+  const areas = b.corf.areas.map((a) => ({ id: a.id, ref: a.ref, baseline: a.baseline, subdomain: a.subdomain, ...names(a), ...roll(controlsOfArea(b, a.id)) }));
   const all = allControls(b);
-  const overall = { ...rollup(all, st), maturity: avgMaturity(b.corf.subdomains.map((s) => s.id), clean.maturity) };
+  const overall = together(domains, all);
   const soa = { applicable: 0, not_applicable: 0, unset: 0 };
   for (const s of b.corf.subdomains) soa[clean.soa[s.id] || 'unset'] += 1;
-  const gaps = areas.filter((a) => a.counts.not_implemented > 0).sort((x, y) => y.counts.not_implemented - x.counts.not_implemented || x.id.localeCompare(y.id));
-  return { schema: SCHEMA, overall, baselines, domains, subdomains, areas, gaps, soa, subMap, total: all.length, effective: st, status: clean.status, notes: clean.notes, maturity: clean.maturity, soaMarks: clean.soa, soaNotes: clean.soaNotes };
+  const short = (a) => a.counts.not_implemented + a.counts.partial;
+  const gaps = areas.filter((a) => short(a) > 0).map((a) => ({ ...a, open: short(a) })).sort((x, y) => y.open - x.open || y.counts.not_implemented - x.counts.not_implemented || x.id.localeCompare(y.id));
+  return { schema: SCHEMA, overall, baselines, domains, subdomains, areas, gaps, soa, subMap, total: all.length, effective: st, input: clean };
 }
 
 // Search areas by id, title or summary in both languages.

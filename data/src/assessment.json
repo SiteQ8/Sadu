@@ -1,0 +1,761 @@
+{
+ "entities": [
+  {
+   "id": "kw",
+   "en": "Kuwaiti bank",
+   "ar": "بنك كويتي"
+  },
+  {
+   "id": "foreign",
+   "en": "Foreign bank",
+   "ar": "بنك أجنبي"
+  },
+  {
+   "id": "exchange",
+   "en": "Exchange company",
+   "ar": "شركة صرافة",
+   "asked": true
+  },
+  {
+   "id": "finance",
+   "en": "Finance company",
+   "ar": "شركة تمويل"
+  },
+  {
+   "id": "epay",
+   "en": "Electronic payment company",
+   "ar": "شركة دفع إلكتروني",
+   "asked": true
+  },
+  {
+   "id": "credit",
+   "en": "Credit information company",
+   "ar": "شركة معلومات ائتمانية",
+   "asked": true
+  },
+  {
+   "id": "open",
+   "en": "Open banking service provider",
+   "ar": "مقدم الخدمات المصرفية المفتوحة"
+  }
+ ],
+ "grounds": [
+  {
+   "id": "service",
+   "en": "We do not offer the service it covers",
+   "ar": "لا نقدم الخدمة التي يخصها"
+  },
+  {
+   "id": "group",
+   "en": "Our group runs it, under our oversight",
+   "ar": "تتولاه المجموعة وتحت إشرافنا"
+  },
+  {
+   "id": "law",
+   "en": "A law or a regulation prevents it",
+   "ar": "يمنعه قانون أو تعليمات"
+  }
+ ],
+ "questions": [
+  {
+   "id": "digital",
+   "en": "Do customers reach you through a website, a mobile app, a digital wallet or open banking?",
+   "ar": "هل تخدم العملاء عبر موقع أو تطبيق أو محفظة رقمية أو عبر الخدمات المصرفية المفتوحة؟",
+   "subs": [
+    "crb:8.3"
+   ]
+  },
+  {
+   "id": "epay",
+   "en": "Do you carry out electronic payments or transfers for customers?",
+   "ar": "هل تنفذ مدفوعات أو تحويلات إلكترونية للعملاء؟",
+   "subs": [
+    "crb:8.1",
+    "crb:8.2"
+   ]
+  },
+  {
+   "id": "card",
+   "en": "Do you store, process or transmit payment card data?",
+   "ar": "هل تخزن بيانات بطاقات الدفع أو تعالجها أو تنقلها؟",
+   "subs": [
+    "crb:8.4"
+   ]
+  },
+  {
+   "id": "machines",
+   "en": "Do you run ATMs or other self-service machines?",
+   "ar": "هل لديك أجهزة سحب آلي أو أجهزة خدمة ذاتية؟",
+   "subs": [
+    "crb:8.5"
+   ]
+  },
+  {
+   "id": "contactless",
+   "en": "Do you offer contactless payment?",
+   "ar": "هل تقدم الدفع اللاتلامسي؟",
+   "subs": [
+    "crb:8.6"
+   ]
+  },
+  {
+   "id": "cloud",
+   "en": "Do you use cloud services, hosted email included?",
+   "ar": "هل تستخدم خدمات سحابية، ومنها البريد المستضاف؟",
+   "subs": [
+    "crb:7.2",
+    "tprm:14.1"
+   ]
+  },
+  {
+   "id": "affiliates",
+   "en": "Do you have affiliates, or belong to a group?",
+   "ar": "هل لدى مؤسستك شركات تابعة، أو تنتمي إلى مجموعة؟",
+   "subs": [
+    "tprm:15.1",
+    "tprm:15.2",
+    "tprm:15.3",
+    "tprm:15.4"
+   ]
+  }
+ ],
+ "proof": {
+  "crb:4.1": {
+   "design": {
+    "en": "Cybersecurity strategy approved by the board",
+    "ar": "استراتيجية الأمن السيبراني المعتمدة من مجلس الإدارة"
+   },
+   "effect": {
+    "en": "Minutes of the last cybersecurity committee meeting",
+    "ar": "محضر آخر اجتماع للجنة الأمن السيبراني"
+   }
+  },
+  "crb:4.2": {
+   "design": {
+    "en": "Cybersecurity risk management methodology",
+    "ar": "منهجية إدارة مخاطر الأمن السيبراني"
+   },
+   "effect": {
+    "en": "Current risk register with its treatment decisions",
+    "ar": "سجل المخاطر المحدث وقرارات معالجتها"
+   }
+  },
+  "crb:4.3": {
+   "design": {
+    "en": "Procedure for tracking laws and instructions",
+    "ar": "إجراء متابعة القوانين والتعليمات"
+   },
+   "effect": {
+    "en": "List of the requirements and the state of each",
+    "ar": "قائمة المتطلبات وحالة كل منها"
+   }
+  },
+  "crb:4.4": {
+   "design": {
+    "en": "Approved annual audit plan",
+    "ar": "خطة التدقيق السنوية المعتمدة"
+   },
+   "effect": {
+    "en": "Last audit report and the follow-up of its findings",
+    "ar": "آخر تقرير تدقيق ومتابعة ملاحظاته"
+   }
+  },
+  "crb:4.5": {
+   "design": {
+    "en": "Staff security policy and training plan",
+    "ar": "سياسة أمن الموارد البشرية وخطة التدريب"
+   },
+   "effect": {
+    "en": "Awareness completion list and phishing test results",
+    "ar": "كشف من أكمل التوعية ونتائج اختبار التصيد"
+   }
+  },
+  "crb:5.1": {
+   "design": {
+    "en": "Approved security architecture principles",
+    "ar": "مبادئ المعمارية الأمنية المعتمدة"
+   },
+   "effect": {
+    "en": "Architecture review of a recent project",
+    "ar": "مراجعة معمارية لمشروع حديث"
+   }
+  },
+  "crb:5.2": {
+   "design": {
+    "en": "Asset management and classification policy",
+    "ar": "سياسة إدارة الأصول وتصنيفها"
+   },
+   "effect": {
+    "en": "Asset register with the date of the last inventory",
+    "ar": "سجل الأصول وتاريخ آخر جرد"
+   }
+  },
+  "crb:5.3": {
+   "design": {
+    "en": "Network security standard and segmentation drawing",
+    "ar": "معيار أمن الشبكات ومخطط تقسيمها"
+   },
+   "effect": {
+    "en": "Firewall rules and the report of their review",
+    "ar": "قواعد جدار الحماية وتقرير مراجعتها"
+   }
+  },
+  "crb:5.4": {
+   "design": {
+    "en": "Device hardening standard",
+    "ar": "معيار تحصين الأجهزة"
+   },
+   "effect": {
+    "en": "Coverage report of the protection system",
+    "ar": "تقرير تغطية نظام الحماية على الأجهزة"
+   }
+  },
+  "crb:5.5": {
+   "design": {
+    "en": "Email use and protection policy",
+    "ar": "سياسة استخدام البريد الإلكتروني وحمايته"
+   },
+   "effect": {
+    "en": "SPF, DKIM and DMARC settings and a report of blocked messages",
+    "ar": "إعدادات SPF وDKIM وDMARC وتقرير الرسائل المحجوبة"
+   }
+  },
+  "crb:5.6": {
+   "design": {
+    "en": "Identity and access policy",
+    "ar": "سياسة إدارة الهويات والصلاحيات"
+   },
+   "effect": {
+    "en": "Last access review and what it removed",
+    "ar": "آخر مراجعة للصلاحيات وما ألغي منها"
+   }
+  },
+  "crb:5.7": {
+   "design": {
+    "en": "Cryptography and key management standard",
+    "ar": "معيار التشفير وإدارة المفاتيح"
+   },
+   "effect": {
+    "en": "Inventory of certificates and keys with their expiry dates",
+    "ar": "جرد الشهادات والمفاتيح وتواريخ انتهائها"
+   }
+  },
+  "crb:5.8": {
+   "design": {
+    "en": "Secure development procedure",
+    "ar": "إجراء التطوير الآمن للبرمجيات"
+   },
+   "effect": {
+    "en": "Code scan results before the last release",
+    "ar": "نتائج فحص الشيفرة قبل آخر إصدار"
+   }
+  },
+  "crb:5.9": {
+   "design": {
+    "en": "Change management procedure",
+    "ar": "إجراء إدارة التغيير"
+   },
+   "effect": {
+    "en": "Approved change request with its test result",
+    "ar": "طلب تغيير معتمد ونتيجة اختباره"
+   }
+  },
+  "crb:5.10": {
+   "design": {
+    "en": "Capacity plan for critical systems",
+    "ar": "خطة السعة للأنظمة الحرجة"
+   },
+   "effect": {
+    "en": "Last quarterly capacity report",
+    "ar": "آخر تقرير ربع سنوي للسعة"
+   }
+  },
+  "crb:5.11": {
+   "design": {
+    "en": "Data classification and protection policy",
+    "ar": "سياسة تصنيف البيانات وحمايتها"
+   },
+   "effect": {
+    "en": "Data loss prevention report",
+    "ar": "تقرير منع تسرب البيانات"
+   }
+  },
+  "crb:5.12": {
+   "design": {
+    "en": "Logging standard and incident response procedure",
+    "ar": "معيار السجلات وإجراء الاستجابة للحوادث"
+   },
+   "effect": {
+    "en": "Closed incident ticket with its response time",
+    "ar": "بلاغ حادث مغلق وزمن الاستجابة له"
+   }
+  },
+  "crb:5.13": {
+   "design": {
+    "en": "Vulnerability procedure and penetration test plan",
+    "ar": "إجراء إدارة الثغرات وخطة اختبار الاختراق"
+   },
+   "effect": {
+    "en": "Last penetration test and proof that its findings were closed",
+    "ar": "آخر اختبار اختراق وما يثبت إغلاق ملاحظاته"
+   }
+  },
+  "crb:5.14": {
+   "design": {
+    "en": "Physical and environmental security policy",
+    "ar": "سياسة الأمن المادي والبيئي"
+   },
+   "effect": {
+    "en": "Data centre entry log and maintenance report",
+    "ar": "سجل دخول مركز البيانات وتقرير الصيانة"
+   }
+  },
+  "crb:5.15": {
+   "design": {
+    "en": "Threat intelligence procedure",
+    "ar": "إجراء استخبارات التهديدات"
+   },
+   "effect": {
+    "en": "Threat alert and what was done about it",
+    "ar": "تنبيه عن تهديد وما اتخذ بشأنه"
+   }
+  },
+  "crb:5.16": {
+   "design": {
+    "en": "Procedure for watching your name online",
+    "ar": "إجراء متابعة اسم المؤسسة على الإنترنت"
+   },
+   "effect": {
+    "en": "Takedown request for a fake site and its outcome",
+    "ar": "طلب إزالة موقع منتحل ونتيجته"
+   }
+  },
+  "crb:6.1": {
+   "design": {
+    "en": "Third-party risk policy",
+    "ar": "سياسة إدارة مخاطر الأطراف الخارجية"
+   },
+   "effect": {
+    "en": "Risk assessments of the main suppliers",
+    "ar": "تقييم مخاطر أهم الموردين"
+   }
+  },
+  "crb:6.2": {
+   "design": {
+    "en": "Supply chain assessment procedure",
+    "ar": "إجراء تقييم سلسلة الإمداد"
+   },
+   "effect": {
+    "en": "Supplier map showing where you depend on one supplier",
+    "ar": "خريطة الموردين ومواضع الاعتماد على مورد واحد"
+   }
+  },
+  "crb:7.1": {
+   "design": {
+    "en": "Policy on adopting emerging technologies",
+    "ar": "سياسة اعتماد التقنيات الناشئة"
+   },
+   "effect": {
+    "en": "Risk assessment of a new technology and the decision on it",
+    "ar": "تقييم مخاطر تقنية جديدة والقرار بشأنها"
+   }
+  },
+  "crb:7.2": {
+   "design": {
+    "en": "Cloud security policy",
+    "ar": "سياسة أمن الحوسبة السحابية"
+   },
+   "effect": {
+    "en": "List of cloud services, with the bank’s approval where needed",
+    "ar": "قائمة الخدمات السحابية وموافقة البنك على ما يلزم منها"
+   }
+  },
+  "crb:8.1": {
+   "design": {
+    "en": "Payment systems security policy approved by the board",
+    "ar": "سياسة أمن أنظمة الدفع المعتمدة من مجلس الإدارة"
+   },
+   "effect": {
+    "en": "Setting that locks an account after failed attempts",
+    "ar": "إعداد قفل الحساب بعد المحاولات الفاشلة"
+   }
+  },
+  "crb:8.2": {
+   "design": {
+    "en": "Fraud management framework and monitoring rules",
+    "ar": "إطار إدارة الاحتيال وقواعد المراقبة"
+   },
+   "effect": {
+    "en": "Report of held transactions and what they turned out to be",
+    "ar": "تقرير المعاملات الموقوفة وما تبين منها"
+   }
+  },
+  "crb:8.3": {
+   "design": {
+    "en": "Digital channels security standard",
+    "ar": "معيار أمن القنوات الرقمية"
+   },
+   "effect": {
+    "en": "Security test results of the app and the website",
+    "ar": "نتائج الاختبار الأمني للتطبيق والموقع"
+   }
+  },
+  "crb:8.4": {
+   "design": {
+    "en": "Card data protection policy",
+    "ar": "سياسة حماية بيانات البطاقات"
+   },
+   "effect": {
+    "en": "Attestation of compliance with PCI DSS",
+    "ar": "شهادة الالتزام بمعيار PCI DSS"
+   }
+  },
+  "crb:8.5": {
+   "design": {
+    "en": "Self-service machine security standard",
+    "ar": "معيار حماية أجهزة الخدمة الذاتية"
+   },
+   "effect": {
+    "en": "Field inspection log of the machines",
+    "ar": "سجل الفحص الميداني للأجهزة"
+   }
+  },
+  "crb:8.6": {
+   "design": {
+    "en": "Procedure that sets the contactless limits",
+    "ar": "إجراء تحديد حدود الدفع اللاتلامسي"
+   },
+   "effect": {
+    "en": "Limits as they are set in the system",
+    "ar": "الحدود كما ضبطت في النظام"
+   }
+  },
+  "crb:9.1": {
+   "design": {
+    "en": "Business continuity and recovery plan",
+    "ar": "خطة استمرارية الأعمال والتعافي"
+   },
+   "effect": {
+    "en": "Report of the last recovery test and the time it took",
+    "ar": "تقرير آخر تجربة تعاف والزمن الذي استغرقته"
+   }
+  },
+  "crb:9.2": {
+   "design": {
+    "en": "Cyber crisis plan",
+    "ar": "خطة إدارة الأزمات السيبرانية"
+   },
+   "effect": {
+    "en": "Report of the last exercise with senior management",
+    "ar": "تقرير آخر تمرين مع الإدارة العليا"
+   }
+  },
+  "orb:3.1": {
+   "design": {
+    "en": "Approved operational resilience governance structure",
+    "ar": "هيكل حوكمة المرونة التشغيلية المعتمد"
+   },
+   "effect": {
+    "en": "Minutes of the responsible committee",
+    "ar": "محاضر اللجنة المختصة"
+   }
+  },
+  "orb:3.2": {
+   "design": {
+    "en": "Operational resilience policy and strategy",
+    "ar": "سياسة المرونة التشغيلية واستراتيجيتها"
+   },
+   "effect": {
+    "en": "Board approval and the date of the last review",
+    "ar": "اعتماد مجلس الإدارة وتاريخ آخر مراجعة"
+   }
+  },
+  "orb:3.3": {
+   "design": {
+    "en": "Procedure for tracking resilience requirements",
+    "ar": "إجراء متابعة متطلبات المرونة"
+   },
+   "effect": {
+    "en": "Compliance report sent to management",
+    "ar": "تقرير الالتزام المرفوع إلى الإدارة"
+   }
+  },
+  "orb:4.1": {
+   "design": {
+    "en": "Operational risk assessment methodology",
+    "ar": "منهجية تقييم المخاطر التشغيلية"
+   },
+   "effect": {
+    "en": "Completed assessment of a critical process",
+    "ar": "تقييم مكتمل لعملية حرجة"
+   }
+  },
+  "orb:4.2": {
+   "design": {
+    "en": "Risk assessment procedure and its calendar",
+    "ar": "إجراء تقييم المخاطر ومواعيده"
+   },
+   "effect": {
+    "en": "Risk register and the minutes that discussed it",
+    "ar": "سجل المخاطر والمحضر الذي نوقش فيه"
+   }
+  },
+  "orb:4.3": {
+   "design": {
+    "en": "Criteria for treating and accepting risk",
+    "ar": "معايير معالجة المخاطر وقبولها"
+   },
+   "effect": {
+    "en": "Treatment plan and a signed risk acceptance",
+    "ar": "خطة معالجة وقرار موقع بقبول خطر"
+   }
+  },
+  "orb:5.1": {
+   "design": {
+    "en": "Business impact analysis methodology",
+    "ar": "منهجية تحليل الأثر على الأعمال"
+   },
+   "effect": {
+    "en": "Results of the analysis and the approved recovery times",
+    "ar": "نتائج التحليل وأزمنة التعافي المعتمدة"
+   }
+  },
+  "orb:5.2": {
+   "design": {
+    "en": "Recovery strategy for each critical service",
+    "ar": "استراتيجية التعافي لكل خدمة حرجة"
+   },
+   "effect": {
+    "en": "Proof that the alternate site is ready",
+    "ar": "ما يثبت جاهزية الموقع البديل"
+   }
+  },
+  "orb:5.3": {
+   "design": {
+    "en": "Business continuity plans of the departments",
+    "ar": "خطط استمرارية الأعمال للإدارات"
+   },
+   "effect": {
+    "en": "Date of the last update and who approved it",
+    "ar": "تاريخ آخر تحديث ومن اعتمده"
+   }
+  },
+  "orb:6.1": {
+   "design": {
+    "en": "Service management handbook",
+    "ar": "دليل إدارة الخدمات التقنية"
+   },
+   "effect": {
+    "en": "Monthly service level report",
+    "ar": "تقرير مستوى الخدمة الشهري"
+   }
+  },
+  "orb:6.2": {
+   "design": {
+    "en": "Backup policy",
+    "ar": "سياسة النسخ الاحتياطي"
+   },
+   "effect": {
+    "en": "Result of a test restore from a recent backup",
+    "ar": "نتيجة استعادة تجريبية من نسخة حديثة"
+   }
+  },
+  "orb:6.3": {
+   "design": {
+    "en": "Availability standard for critical systems",
+    "ar": "معيار توافر الأنظمة الحرجة"
+   },
+   "effect": {
+    "en": "Redundancy drawing and the availability report",
+    "ar": "مخطط التكرار وتقرير التوافر"
+   }
+  },
+  "orb:6.4": {
+   "design": {
+    "en": "Technology recovery plan",
+    "ar": "خطة التعافي التقني"
+   },
+   "effect": {
+    "en": "Report of a failover test",
+    "ar": "تقرير تجربة النقل إلى الموقع البديل"
+   }
+  },
+  "orb:6.5": {
+   "design": {
+    "en": "Plan for recovering from a cyber attack",
+    "ar": "خطة التعافي من هجوم سيبراني"
+   },
+   "effect": {
+    "en": "Restore test from an isolated copy",
+    "ar": "تجربة استعادة من نسخة معزولة"
+   }
+  },
+  "orb:8.1": {
+   "design": {
+    "en": "Incident and crisis management policy",
+    "ar": "سياسة إدارة الحوادث والأزمات"
+   },
+   "effect": {
+    "en": "Post-incident report and its lessons",
+    "ar": "تقرير ما بعد حادث وما استفيد منه"
+   }
+  },
+  "orb:8.2": {
+   "design": {
+    "en": "Notification and escalation procedure with contacts",
+    "ar": "إجراء الإبلاغ والتصعيد وأرقام التواصل"
+   },
+   "effect": {
+    "en": "Incident notice that was sent, and when",
+    "ar": "إشعار حادث أرسل ووقت إرساله"
+   }
+  },
+  "orb:10.1": {
+   "design": {
+    "en": "Annual training and exercise plan",
+    "ar": "خطة التدريب والتمارين السنوية"
+   },
+   "effect": {
+    "en": "Results of the last exercise and what was corrected",
+    "ar": "نتائج آخر تمرين وما صحح بعده"
+   }
+  },
+  "tprm:3": {
+   "design": {
+    "en": "Third-party risk policy approved by the board",
+    "ar": "سياسة إدارة مخاطر الأطراف الخارجية المعتمدة من مجلس الإدارة"
+   },
+   "effect": {
+    "en": "Third-party report sent to the board",
+    "ar": "تقرير الأطراف الخارجية المرفوع إلى المجلس"
+   }
+  },
+  "tprm:4": {
+   "design": {
+    "en": "Method for identifying critical services",
+    "ar": "منهجية تحديد الخدمات الحرجة"
+   },
+   "effect": {
+    "en": "List of critical services and who provides them",
+    "ar": "قائمة الخدمات الحرجة ومن يقدمها"
+   }
+  },
+  "tprm:5": {
+   "design": {
+    "en": "Contract template with its mandatory clauses",
+    "ar": "نموذج العقد والبنود الإلزامية فيه"
+   },
+   "effect": {
+    "en": "Signed contract that holds the clauses",
+    "ar": "عقد موقع فيه هذه البنود"
+   }
+  },
+  "tprm:6": {
+   "design": {
+    "en": "Procedure for classifying and monitoring suppliers",
+    "ar": "إجراء تصنيف الموردين ومراقبتهم"
+   },
+   "effect": {
+    "en": "Periodic assessment of a critical supplier",
+    "ar": "تقييم دوري لمورد حرج"
+   }
+  },
+  "tprm:7": {
+   "design": {
+    "en": "Continuity requirements placed on suppliers",
+    "ar": "متطلبات الاستمرارية المفروضة على الموردين"
+   },
+   "effect": {
+    "en": "Recovery test report from a supplier",
+    "ar": "تقرير تجربة تعاف من أحد الموردين"
+   }
+  },
+  "tprm:8": {
+   "design": {
+    "en": "Procedure for supplier incident notices",
+    "ar": "إجراء الإبلاغ عن حوادث الموردين"
+   },
+   "effect": {
+    "en": "Incident notice from a supplier and its root cause",
+    "ar": "إشعار حادث من مورد وتحليل سببه"
+   }
+  },
+  "tprm:9": {
+   "design": {
+    "en": "Standard for protecting data held by suppliers",
+    "ar": "معيار حماية البيانات لدى الموردين"
+   },
+   "effect": {
+    "en": "Proof that the data is encrypted, and destroyed when due",
+    "ar": "ما يثبت تشفير البيانات وإتلافها في وقتها"
+   }
+  },
+  "tprm:10": {
+   "design": {
+    "en": "Clause that requires disclosure of subcontractors",
+    "ar": "شرط الإفصاح عن المقاولين من الباطن"
+   },
+   "effect": {
+    "en": "Written approval of a subcontractor",
+    "ar": "موافقة مكتوبة على مقاول من الباطن"
+   }
+  },
+  "tprm:11": {
+   "design": {
+    "en": "Exit strategy for each critical supplier",
+    "ar": "استراتيجية الخروج لكل مورد حرج"
+   },
+   "effect": {
+    "en": "Review of the plan and who took part",
+    "ar": "مراجعة الخطة ومن شارك فيها"
+   }
+  },
+  "tprm:12": {
+   "design": {
+    "en": "Data storage standard for suppliers",
+    "ar": "معيار تخزين البيانات لدى الموردين"
+   },
+   "effect": {
+    "en": "Storage locations and the result of an integrity check",
+    "ar": "مواقع التخزين ونتيجة فحص سلامة البيانات"
+   }
+  },
+  "tprm:13": {
+   "design": {
+    "en": "Procedure for data and transactions across borders",
+    "ar": "إجراء نقل البيانات والمعاملات عبر الحدود"
+   },
+   "effect": {
+    "en": "Assessment of the destination and its approvals",
+    "ar": "تقييم الجهة المنقول إليها والموافقات عليها"
+   }
+  },
+  "tprm:14": {
+   "design": {
+    "en": "Cloud requirements in supplier contracts",
+    "ar": "متطلبات السحابة في عقود الموردين"
+   },
+   "effect": {
+    "en": "Register of cloud services and data locations",
+    "ar": "سجل الخدمات السحابية ومواقع البيانات"
+   }
+  },
+  "tprm:15": {
+   "design": {
+    "en": "Service agreements with affiliates",
+    "ar": "اتفاقيات الخدمة مع الشركات التابعة"
+   },
+   "effect": {
+    "en": "The bank’s approval of a material arrangement",
+    "ar": "موافقة البنك على ترتيب جوهري"
+   }
+  }
+ },
+ "notice": {
+  "url": "https://www.cbk.gov.kw/ar/supervision/cbk-regulations-and-instructions/instructions-for-exchange-companies",
+  "press": "https://timeskuwait.com/cbk-tightens-cybersecurity-operational-resilience-rules-for-financial-firms/",
+  "months": 6,
+  "en": "The central bank sent circular 641 of 2026 on the framework to exchange, electronic payment and credit information companies. The press reported in October 2026 that they must have an outside firm assess them: the bank approves the firm before the contract is signed, and the report is due within six months of it.",
+  "ar": "أرسل البنك المركزي التعميم رقم 641 لسنة 2026 بشأن الإطار إلى شركات الصرافة والدفع الإلكتروني والمعلومات الائتمانية، وذكرت الصحافة في أكتوبر 2026 أن عليها أن تكلف جهة خارجية بتقييمها، على أن يوافق البنك على هذه الجهة قبل التعاقد معها ويصله التقرير خلال ستة أشهر من التعاقد."
+ }
+}

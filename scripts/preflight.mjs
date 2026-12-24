@@ -32,7 +32,7 @@ function walk(dir) {
 }
 walk(root);
 run([join(root, 'mcp/server.mjs'), '--selftest'], 'mcp selftest');
-const t = run(['--test', ...['data', 'engine', 'mcp', 'site'].map((n) => join(root, 'test', n + '.test.mjs'))], 'tests');
+const t = run(['--test', ...['data', 'engine', 'assessment', 'mcp', 'site'].map((n) => join(root, 'test', n + '.test.mjs'))], 'tests');
 if (problems.length) {
   console.error('PREFLIGHT FAILED');
   for (const p of problems) console.error('  - ' + p);

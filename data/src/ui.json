@@ -27,10 +27,6 @@
   "en": "Dark",
   "ar": "المظهر الداكن"
  },
- "theme.label": {
-  "en": "Switch theme",
-  "ar": "تغيير المظهر"
- },
  "skip": {
   "en": "Skip to content",
   "ar": "انتقل إلى المحتوى"
@@ -115,77 +111,9 @@
   "en": "Innovative",
   "ar": "مبتكر"
  },
- "readiness.title": {
-  "en": "Readiness",
-  "ar": "الجاهزية"
- },
- "readiness.overall": {
-  "en": "Overall readiness",
-  "ar": "الجاهزية الإجمالية"
- },
- "readiness.byBaseline": {
-  "en": "Readiness by baseline",
-  "ar": "الجاهزية بحسب المجموعة"
- },
- "readiness.byDomain.crb": {
-  "en": "Readiness by domain, cyber baseline",
-  "ar": "الجاهزية بحسب مجالات المجموعة السيبرانية"
- },
- "readiness.byDomain.orb": {
-  "en": "Readiness by domain, operational baseline",
-  "ar": "الجاهزية بحسب مجالات المجموعة التشغيلية"
- },
- "readiness.byDomain.tprm": {
-  "en": "Readiness by domain, third-party baseline",
-  "ar": "الجاهزية بحسب مجالات الأطراف الخارجية"
- },
- "readiness.more": {
-  "en": "Readiness by baseline and by domain",
-  "ar": "الجاهزية بحسب المجموعة والمجال"
- },
- "readiness.assessed": {
-  "en": "{n} of {total} controls assessed",
-  "ar": "قيمت {n} من {total} ضابطا"
- },
  "of": {
   "en": "{a} of {b}",
   "ar": "{a} من {b}"
- },
- "readiness.maturityAvg": {
-  "en": "Average maturity",
-  "ar": "متوسط النضج"
- },
- "readiness.level": {
-  "en": "Overall readiness, {l}",
-  "ar": "الجاهزية الإجمالية ومستواها {l}"
- },
- "level.is": {
-  "en": "Level: {l}",
-  "ar": "المستوى {l}"
- },
- "band.low": {
-  "en": "Low",
-  "ar": "منخفض"
- },
- "band.fair": {
-  "en": "Fair",
-  "ar": "متوسط"
- },
- "band.good": {
-  "en": "Good",
-  "ar": "جيد"
- },
- "band.high": {
-  "en": "High",
-  "ar": "مرتفع"
- },
- "register.title": {
-  "en": "The register",
-  "ar": "السجل"
- },
- "register.intro": {
-  "en": "Pick a baseline and work down through its domains. Set the state of each control, rate the maturity of each sub-domain and add notes. Readiness is worked out as you go.",
-  "ar": "اختر المجموعة ثم المجال، وحدد حالة كل ضابط، وقيم نضج كل مجال فرعي، وأضف ملاحظاتك، فتحسب الجاهزية أولا بأول."
  },
  "register.baseline": {
   "en": "Baseline",
@@ -211,21 +139,13 @@
   "en": "Page {p} of the CBK document",
   "ar": "الصفحة {p} من وثيقة البنك"
  },
- "register.controlsIn": {
-  "en": "Controls in this area",
-  "ar": "ضوابط هذا البند"
- },
- "register.setAll": {
-  "en": "Set all in this area",
-  "ar": "تحديد ضوابط البند كلها"
- },
  "search.label": {
   "en": "Search the register",
   "ar": "البحث في السجل"
  },
  "search.placeholder": {
-  "en": "Search by number or words, in English or Arabic",
-  "ar": "ابحث برقم الضابط أو بكلمة، بالعربية أو بالإنجليزية"
+  "en": "A control number or a word",
+  "ar": "رقم الضابط أو كلمة"
  },
  "filter.all": {
   "en": "All",
@@ -260,16 +180,16 @@
   "ar": "ملاحظة"
  },
  "note.placeholder": {
-  "en": "Evidence, the owner, or something to remember",
-  "ar": "الدليل، أو اسم المسؤول، أو ما تريد أن تتذكره"
+  "en": "Anything to remember about it",
+  "ar": "ما تريد أن تتذكره عنه"
  },
  "soa.title": {
   "en": "Statement of applicability",
   "ar": "بيان قابلية التطبيق"
  },
  "soa.intro": {
-  "en": "Every regulated entity gives CBK a statement of applicability before it is assessed. Mark each sub-domain as applicable or not, and write down why anything is left out.",
-  "ar": "تقدم كل جهة خاضعة للرقابة بيان قابلية التطبيق إلى بنك الكويت المركزي قبل التقييم، فحدد هنا هل ينطبق كل مجال فرعي على جهتك، واكتب سبب استبعاد ما لا ينطبق."
+  "en": "Every institution the bank supervises gives it a statement of applicability before an assessment. Mark each sub-domain as applicable or not. Leaving one out takes one of three grounds in the framework and a written reason, and the bank may refuse it.",
+  "ar": "تقدم كل مؤسسة يشرف عليها البنك المركزي بيان قابلية التطبيق قبل أي تقييم، فحدد هل ينطبق كل مجال فرعي على مؤسستك، ولا يستبعد مجال فرعي إلا بأحد ثلاثة أسباب في الإطار مع شرح مكتوب، وللبنك أن يرفضه."
  },
  "soa.applicable": {
   "en": "Applicable",
@@ -280,12 +200,12 @@
   "ar": "غير منطبق"
  },
  "soa.justification": {
-  "en": "Reason for leaving it out",
-  "ar": "سبب الاستبعاد"
+  "en": "Explanation",
+  "ar": "الشرح"
  },
  "soa.justificationPlaceholder": {
-  "en": "Why this sub-domain does not apply to you",
-  "ar": "لماذا لا ينطبق هذا المجال الفرعي على جهتك"
+  "en": "Explain it in a sentence the bank can check",
+  "ar": "اشرحه بجملة يستطيع البنك أن يتحقق منها"
  },
  "soa.count": {
   "en": "{a} applicable and {n} not applicable, of {t} sub-domains",
@@ -335,10 +255,6 @@
   "en": "No match",
   "ar": "لا يوجد ما يقابله"
  },
- "cw.areas": {
-  "en": "CORF areas",
-  "ar": "بنود CORF"
- },
  "fw.title": {
   "en": "The references",
   "ar": "المراجع"
@@ -372,12 +288,12 @@
   "ar": "يقابله {n} بندا"
  },
  "report.title": {
-  "en": "Readiness report",
-  "ar": "تقرير الجاهزية"
+  "en": "Self-assessment report",
+  "ar": "تقرير التقييم الذاتي"
  },
  "report.intro": {
-  "en": "Readiness overall and for each baseline, with maturity, the number of controls in each state and the largest gaps. Export the assessment to keep it or to hand it to your assessor.",
-  "ar": "الجاهزية الإجمالية وجاهزية كل مجموعة، مع النضج وعدد الضوابط في كل حالة وأكبر الفجوات، ويمكنك تصدير التقييم لتحتفظ به أو لتسلمه إلى جهة التقييم."
+  "en": "Compliance overall and for each baseline and domain, with maturity and the largest gaps. Export the assessment to keep it, or to go on with it in another browser.",
+  "ar": "الالتزام الإجمالي والتزام كل مجموعة ومجال، مع النضج وأكبر الفجوات، ويمكنك تصدير التقييم لتحتفظ به أو لتكمله في متصفح آخر."
  },
  "report.export": {
   "en": "Export assessment",
@@ -400,8 +316,8 @@
   "ar": "أكبر الفجوات"
  },
  "report.gapsIntro": {
-  "en": "Control areas with the most controls not implemented",
-  "ar": "البنود التي فيها أكبر عدد من الضوابط غير المطبقة"
+  "en": "Control areas with the most controls not in place, or only partly",
+  "ar": "البنود التي فيها أكبر عدد من الضوابط غير المطبقة أو المطبقة جزئيا"
  },
  "report.noGaps": {
   "en": "No gaps recorded so far",
@@ -416,12 +332,12 @@
   "ar": "سدو سجل عمل لإطار المرونة السيبرانية والتشغيلية الذي أصدره بنك الكويت المركزي في 3 ديسمبر 2025، وفيه مجموعات الضوابط الثلاث كلها، فتحدد حالة كل ضابط، وتقيم نضج كل مجال فرعي على مقياس البنك، وترى ما يقابل كل بند في ISO 27001 وPCI DSS وSWIFT CSCF."
  },
  "about.how": {
-  "en": "Readiness covers only the controls you have assessed. An implemented one counts in full, a partly implemented one as half, and one that does not apply is left out. Readiness adds up from control area to sub-domain, domain, baseline and overall. Each sub-domain carries the maturity level you choose on the five-level CBK scale.",
-  "ar": "تحسب الجاهزية من الضوابط التي قيمتها وحدها، فيحسب المطبق منها كاملا والمطبق جزئيا نصفا، ولا يدخل غير المنطبق في الحساب، ثم تجمع الجاهزية من البند إلى المجال الفرعي فالمجال فالمجموعة حتى الإجمالي، ولكل مجال فرعي مستوى النضج الذي تختاره على مقياس البنك ذي المستويات الخمسة."
+  "en": "Compliance is counted as the framework counts it. A control is in place or it is not, so one that is only partly in place does not count, and neither does one you have not assessed yet. What does not apply is left out. A domain pools the controls of its sub-domains, and the overall figure is the average of the domains.",
+  "ar": "يحسب الالتزام كما يحسبه الإطار، فالضابط إما مطبق أو غير مطبق، ولا يحسب المطبق جزئيا ولا ما لم يقيم بعد، ويخرج غير المنطبق من الحساب، ويجمع كل مجال ضوابط مجالاته الفرعية، والالتزام الإجمالي هو متوسط المجالات."
  },
  "about.source": {
-  "en": "The framework belongs to the Central Bank of Kuwait. Control numbers, titles and page numbers come from its official document. The summaries, the Arabic text and the crosswalk are our own work, and the crosswalk is not an official mapping by any of these bodies.",
-  "ar": "الإطار ملك لبنك الكويت المركزي، وأرقام الضوابط والعناوين وأرقام الصفحات من وثيقته الرسمية، أما الملخصات والنص العربي والمقابلة فمن عملنا، والمقابلة ليست رسمية ولم تصدرها أي جهة من هذه الجهات."
+  "en": "The framework belongs to the Central Bank of Kuwait. Control numbers, titles and page numbers come from its official document. The summaries, the Arabic text, the examples of evidence and the crosswalk are our own work, and the crosswalk is not an official mapping by any of these bodies.",
+  "ar": "الإطار ملك لبنك الكويت المركزي، وأرقام الضوابط والعناوين وأرقام الصفحات من وثيقته الرسمية، أما الملخصات والنص العربي وأمثلة الأدلة والمقابلة فمن عملنا، والمقابلة ليست رسمية ولم تصدرها أي جهة من هذه الجهات."
  },
  "about.counts": {
   "en": "The summary in the CBK document states 200 control areas and 876 controls while its body lists 199 and 875. The register follows the body.",
@@ -459,10 +375,6 @@
   "en": "Version {v}",
   "ar": "الإصدار {v}"
  },
- "footer.framework": {
-  "en": "CBK CORF",
-  "ar": "إطار CORF"
- },
  "popup.title": {
   "en": "Before you begin",
   "ar": "قبل أن تبدأ"
@@ -483,14 +395,6 @@
   "en": "Nothing matches",
   "ar": "لا توجد نتائج"
  },
- "state.saved": {
-  "en": "Saved in this browser",
-  "ar": "محفوظ في هذا المتصفح"
- },
- "state.unsaved": {
-  "en": "Could not save in this browser",
-  "ar": "تعذر الحفظ في هذا المتصفح"
- },
  "action.reset": {
   "en": "Clear the assessment",
   "ar": "مسح التقييم"
@@ -500,8 +404,8 @@
   "ar": "التقييم فارغ الآن"
  },
  "action.resetConfirm": {
-  "en": "Clear every state, maturity rating, applicability mark and note?",
-  "ar": "هل تريد مسح الحالات وتقييمات النضج وقابلية التطبيق والملاحظات كلها؟"
+  "en": "Clear everything you have written, the evidence and the file included?",
+  "ar": "هل تريد مسح كل ما كتبته ومعه الأدلة وملف التقييم؟"
  },
  "action.imported": {
   "en": "Assessment imported",
@@ -511,10 +415,6 @@
   "en": "That file is not a Sadu assessment",
   "ar": "هذا الملف ليس تقييما من سدو"
  },
- "col.band": {
-  "en": "Level",
-  "ar": "المستوى"
- },
  "col.assessed": {
   "en": "Assessed",
   "ar": "اكتمل تقييم"
@@ -522,5 +422,557 @@
  "register.p": {
   "en": "p. {p}",
   "ar": "ص {p}"
+ },
+ "compliance.title": {
+  "en": "Compliance",
+  "ar": "الالتزام"
+ },
+ "compliance.overall": {
+  "en": "Overall compliance",
+  "ar": "الالتزام الإجمالي"
+ },
+ "compliance.of": {
+  "en": "{a} of {b} controls in place",
+  "ar": "المطبق {a} من {b}"
+ },
+ "compliance.byBaseline": {
+  "en": "Compliance by baseline",
+  "ar": "الالتزام بحسب المجموعة"
+ },
+ "compliance.byDomain.crb": {
+  "en": "Compliance by domain, cyber baseline",
+  "ar": "الالتزام بحسب مجالات المجموعة السيبرانية"
+ },
+ "compliance.byDomain.orb": {
+  "en": "Compliance by domain, operational baseline",
+  "ar": "الالتزام بحسب مجالات المجموعة التشغيلية"
+ },
+ "compliance.byDomain.tprm": {
+  "en": "Compliance by domain, third-party baseline",
+  "ar": "الالتزام بحسب مجالات الأطراف الخارجية"
+ },
+ "compliance.more": {
+  "en": "Compliance by baseline and by domain",
+  "ar": "الالتزام بحسب المجموعة والمجال"
+ },
+ "compliance.proven": {
+  "en": "With full evidence",
+  "ar": "اكتمل دليله"
+ },
+ "maturity.average": {
+  "en": "Average maturity",
+  "ar": "متوسط النضج"
+ },
+ "maturity.held": {
+  "en": "Counts as {n} until all its controls are in place",
+  "ar": "يحسب {n} حتى تطبق ضوابطه كلها"
+ },
+ "maturity.heldWhy": {
+  "en": "The framework gives level {n} and above only when every applicable control of the sub-domain is in place",
+  "ar": "لا يعطي الإطار المستوى {n} وما فوقه إلا إذا طبقت كل الضوابط المنطبقة في المجال الفرعي"
+ },
+ "col.open": {
+  "en": "Not in place",
+  "ar": "غير المكتمل"
+ },
+ "ev.open": {
+  "en": "Evidence and notes",
+  "ar": "الدليل والملاحظات"
+ },
+ "ev.missing": {
+  "en": "Evidence missing",
+  "ar": "الدليل ناقص"
+ },
+ "ev.done": {
+  "en": "Evidence complete",
+  "ar": "الدليل مكتمل"
+ },
+ "ev.design": {
+  "en": "Where it is written down",
+  "ar": "المستند الذي يصفه"
+ },
+ "ev.effect": {
+  "en": "What shows that it works",
+  "ar": "ما يثبت أنه يعمل"
+ },
+ "ev.owner": {
+  "en": "Who is responsible for it",
+  "ar": "المسؤول عنه"
+ },
+ "ev.for": {
+  "en": "For example, {x}",
+  "ar": "مثلا {x}"
+ },
+ "ev.exempt": {
+  "en": "We will ask the bank for an exemption from this control",
+  "ar": "سنطلب من البنك إعفاء من هذا الضابط"
+ },
+ "note.na": {
+  "en": "Why this control does not apply to you",
+  "ar": "لماذا لا ينطبق هذا الضابط على مؤسستك"
+ },
+ "filter.proof": {
+  "en": "Evidence missing",
+  "ar": "دليله ناقص"
+ },
+ "soa.askTitle": {
+  "en": "Seven questions to start from",
+  "ar": "سبعة أسئلة تبدأ بها"
+ },
+ "soa.askIntro": {
+  "en": "Answer no to any of them and you will see what may not apply. The decision is yours, then the bank’s.",
+  "ar": "إذا أجبت عن سؤال منها بالنفي عرضنا عليك ما قد لا ينطبق، والقرار لك ثم للبنك."
+ },
+ "soa.yes": {
+  "en": "Yes",
+  "ar": "نعم"
+ },
+ "soa.no": {
+  "en": "No",
+  "ar": "لا"
+ },
+ "soa.may": {
+  "en": "May not apply to you",
+  "ar": "قد لا ينطبق على مؤسستك"
+ },
+ "soa.leave": {
+  "en": "Leave out",
+  "ar": "استبعده"
+ },
+ "soa.left": {
+  "en": "Left out",
+  "ar": "مستبعد"
+ },
+ "soa.explain": {
+  "en": "Write the explanation",
+  "ar": "اكتب شرحه"
+ },
+ "soa.ground": {
+  "en": "Ground",
+  "ar": "السبب"
+ },
+ "soa.groundPick": {
+  "en": "Choose the ground",
+  "ar": "اختر السبب"
+ },
+ "tab.file": {
+  "en": "Assessment file",
+  "ar": "ملف التقييم"
+ },
+ "file.title": {
+  "en": "The file for your independent assessment",
+  "ar": "ملف التقييم المستقل"
+ },
+ "file.intro": {
+  "en": "Once a year the framework asks for an independent assessment by an assessor the central bank approves. The assessor asks two things about every control: whether it is written down and suits you, and whether it really works. Prepare here what you will be asked for, in the order of the bank’s templates.",
+  "ar": "يطلب الإطار كل سنة تقييما مستقلا من جهة يعتمدها البنك المركزي، وتسأل هذه الجهة عن كل ضابط سؤالين، هل هو مكتوب ومناسب لمؤسستك، وهل يعمل فعلا، فجهز هنا ما ستطلبه منك بترتيب نماذج البنك."
+ },
+ "file.example": {
+  "en": "Open an invented example",
+  "ar": "افتح مثالا مختلقا"
+ },
+ "file.exampleConfirm": {
+  "en": "The example will replace what you have written in this browser. Export a copy first if you need it. Open the example?",
+  "ar": "سيحل المثال محل ما كتبته في هذا المتصفح، فصدر نسخة منه أولا إن كنت تحتاج إليها، هل تفتح المثال؟"
+ },
+ "file.exampleOpen": {
+  "en": "This is an example of an invented company",
+  "ar": "هذا مثال لشركة مختلقة"
+ },
+ "file.you": {
+  "en": "Your institution",
+  "ar": "مؤسستك"
+ },
+ "file.name": {
+  "en": "Name",
+  "ar": "الاسم"
+ },
+ "file.type": {
+  "en": "Type",
+  "ar": "النوع"
+ },
+ "file.typePick": {
+  "en": "Choose the type",
+  "ar": "اختر النوع"
+ },
+ "file.year": {
+  "en": "Year of the assessment",
+  "ar": "سنة التقييم"
+ },
+ "file.assessor": {
+  "en": "Assessor",
+  "ar": "جهة التقييم"
+ },
+ "file.approved": {
+  "en": "Approved by the bank on",
+  "ar": "تاريخ موافقة البنك عليها"
+ },
+ "file.contract": {
+  "en": "Contract signed on",
+  "ar": "تاريخ التعاقد معها"
+ },
+ "file.due": {
+  "en": "Report due on",
+  "ar": "موعد التقرير"
+ },
+ "file.dueLeft": {
+  "en": "{n} days left",
+  "ar": "بقي {n} يوما"
+ },
+ "file.dueFew": {
+  "en": "{n} days left",
+  "ar": "بقيت {n} أيام"
+ },
+ "file.dueOne": {
+  "en": "One day left",
+  "ar": "بقي يوم واحد"
+ },
+ "file.dueTwo": {
+  "en": "Two days left",
+  "ar": "بقي يومان"
+ },
+ "file.dueToday": {
+  "en": "It is due today",
+  "ar": "موعده اليوم"
+ },
+ "file.duePast": {
+  "en": "The date has passed",
+  "ar": "فات موعده"
+ },
+ "file.circular": {
+  "en": "The bank’s page",
+  "ar": "صفحة البنك"
+ },
+ "file.press": {
+  "en": "The press report",
+  "ar": "خبر الصحافة"
+ },
+ "file.left": {
+  "en": "What is left before you hand it over",
+  "ar": "ما بقي قبل التسليم"
+ },
+ "file.done": {
+  "en": "{a} of {b} done",
+  "ar": "اكتمل {a} من {b}"
+ },
+ "file.ready": {
+  "en": "Nothing is left. Read it once more, then download it.",
+  "ar": "اكتمل كل شيء، فراجع الملف مرة أخرى ثم نزله."
+ },
+ "file.nothing": {
+  "en": "None",
+  "ar": "لا يوجد"
+ },
+ "file.go": {
+  "en": "Go to it",
+  "ar": "انتقل إليه"
+ },
+ "file.figure": {
+  "en": "Compliance as you assessed it",
+  "ar": "الالتزام كما قيمته"
+ },
+ "file.figureProven": {
+  "en": "Compliance you can prove today",
+  "ar": "الالتزام الذي تستطيع إثباته اليوم"
+ },
+ "file.figureWhy": {
+  "en": "A control without evidence is counted as not in place in the assessment",
+  "ar": "الضابط الذي لا دليل عليه يعد في التقييم غير مطبق"
+ },
+ "chk.entity": {
+  "en": "Name, type and year",
+  "ar": "الاسم والنوع وسنة التقييم"
+ },
+ "chk.soa": {
+  "en": "Which sub-domains apply and which do not",
+  "ar": "ما ينطبق وما لا ينطبق من المجالات الفرعية"
+ },
+ "chk.reasons": {
+  "en": "Ground and explanation for each one left out",
+  "ar": "سبب كل استبعاد وشرحه"
+ },
+ "chk.assessed": {
+  "en": "State of each control that applies",
+  "ar": "حالة كل ضابط منطبق"
+ },
+ "chk.alone": {
+  "en": "Explanation for each control marked not applicable",
+  "ar": "شرح كل ضابط غير منطبق"
+ },
+ "chk.evidence": {
+  "en": "Evidence for each implemented control",
+  "ar": "دليل كل ضابط مطبق"
+ },
+ "chk.rated": {
+  "en": "Maturity level of each sub-domain",
+  "ar": "مستوى نضج كل مجال فرعي"
+ },
+ "chk.held": {
+  "en": "Level 3 and above only where the framework allows it",
+  "ar": "المستوى 3 وما فوقه حيث يسمح به الإطار"
+ },
+ "chk.why": {
+  "en": "Reason for each level",
+  "ar": "سبب كل مستوى"
+ },
+ "chk.improve": {
+  "en": "What to improve where compliance is not complete",
+  "ar": "ما يلزم تحسينه حيث لم يكتمل الالتزام"
+ },
+ "eval.title": {
+  "en": "Evaluation report",
+  "ar": "تقرير التقييم"
+ },
+ "eval.intro": {
+  "en": "The bank’s template asks four things of each sub-domain: its compliance, its maturity level, the reason for that level, and what needs to improve.",
+  "ar": "في نموذج البنك أربعة أمور لكل مجال فرعي، نسبة الالتزام ومستوى النضج وسبب هذا المستوى وما يلزم تحسينه."
+ },
+ "eval.why": {
+  "en": "Reason for the level",
+  "ar": "سبب المستوى"
+ },
+ "eval.whyHint": {
+  "en": "What puts it at this level",
+  "ar": "ما الذي جعله في هذا المستوى"
+ },
+ "eval.improve": {
+  "en": "What to improve",
+  "ar": "ما يلزم تحسينه"
+ },
+ "eval.improveHint": {
+  "en": "What is needed, who does it and by when",
+  "ar": "ما المطلوب ومن يقوم به ومتى"
+ },
+ "eval.outside": {
+  "en": "Left out in the statement of applicability",
+  "ar": "مستبعد في بيان قابلية التطبيق"
+ },
+ "down.title": {
+  "en": "Download the file",
+  "ar": "نزل الملف"
+ },
+ "down.button": {
+  "en": "Download the Excel file",
+  "ar": "تنزيل ملف Excel"
+ },
+ "down.done": {
+  "en": "The file is downloaded",
+  "ar": "اكتمل تنزيل الملف"
+ },
+ "down.summary": {
+  "en": "Summary",
+  "ar": "الملخص"
+ },
+ "down.summaryIs": {
+  "en": "Your details, with compliance and maturity for each domain",
+  "ar": "بيانات مؤسستك، ونسبة الالتزام والنضج في كل مجال"
+ },
+ "down.soa": {
+  "en": "Applicability",
+  "ar": "قابلية التطبيق"
+ },
+ "down.soaIs": {
+  "en": "In the columns of the bank’s template",
+  "ar": "بأعمدة نموذج البنك"
+ },
+ "down.eval": {
+  "en": "Evaluation report",
+  "ar": "تقرير التقييم"
+ },
+ "down.evalIs": {
+  "en": "A line for each sub-domain",
+  "ar": "سطر لكل مجال فرعي"
+ },
+ "down.controls": {
+  "en": "Controls and evidence",
+  "ar": "الضوابط والأدلة"
+ },
+ "down.controlsIs": {
+  "en": "Each control with its page, state and evidence, and what matches it in the three standards",
+  "ar": "كل ضابط بصفحته وحالته ودليله وما يقابله في المعايير الثلاثة"
+ },
+ "down.open": {
+  "en": "Still open",
+  "ar": "ما لم يكتمل"
+ },
+ "down.openIs": {
+  "en": "What each control still needs and who is responsible",
+  "ar": "ما ينقص كل ضابط ومن المسؤول عنه"
+ },
+ "down.exempt": {
+  "en": "Exemption requests",
+  "ar": "طلبات الإعفاء"
+ },
+ "down.exemptIs": {
+  "en": "Only if you marked a control for one",
+  "ar": "إن طلبت إعفاء من ضابط"
+ },
+ "down.official": {
+  "en": "The framework wants the statement of applicability on the bank’s own template, unchanged, so copy yours into it. The template is on page 89 of the document. The inherent risk profile is not in this file. It has 68 questions, on a template that starts on page 99.",
+  "ar": "يشترط الإطار تقديم بيان قابلية التطبيق في نموذج البنك نفسه دون تعديل، فانقل إليه ما في الورقة، والنموذج في الصفحة 89 من الوثيقة، وليس في الملف بيان المخاطر الكامنة، وفيه 68 سؤالا في نموذج يبدأ من الصفحة 99."
+ },
+ "x.exemptIs": {
+  "en": "Fill in the empty columns. They follow the bank’s template for the request.",
+  "ar": "أكمل الأعمدة الفارغة، وهي على نموذج البنك لطلب الإعفاء."
+ },
+ "x.baseline": {
+  "en": "Baseline",
+  "ar": "المجموعة"
+ },
+ "x.domainNo": {
+  "en": "Domain no.",
+  "ar": "رقم المجال"
+ },
+ "x.subNo": {
+  "en": "Sub-domain no.",
+  "ar": "رقم المجال الفرعي"
+ },
+ "x.applies": {
+  "en": "Applicability",
+  "ar": "الانطباق"
+ },
+ "x.reason": {
+  "en": "Reason it does not apply",
+  "ar": "سبب عدم الانطباق"
+ },
+ "x.bank": {
+  "en": "Comments and approval of the bank",
+  "ar": "ملاحظات البنك وموافقته"
+ },
+ "x.undecided": {
+  "en": "Not decided",
+  "ar": "لم يحدد بعد"
+ },
+ "x.no": {
+  "en": "Control no.",
+  "ar": "رقم الضابط"
+ },
+ "x.page": {
+  "en": "Page",
+  "ar": "الصفحة"
+ },
+ "x.state": {
+  "en": "State",
+  "ar": "الحالة"
+ },
+ "x.verdict": {
+  "en": "Verdict in the terms of the framework",
+  "ar": "الحكم بألفاظ الإطار"
+ },
+ "x.compliant": {
+  "en": "Compliant",
+  "ar": "ملتزم"
+ },
+ "x.noncompliant": {
+  "en": "Not compliant",
+  "ar": "غير ملتزم"
+ },
+ "x.missing": {
+  "en": "What it needs",
+  "ar": "ما ينقصه"
+ },
+ "x.needsPlace": {
+  "en": "To be put in place",
+  "ar": "تطبيقه"
+ },
+ "x.needsRest": {
+  "en": "To be completed",
+  "ar": "إكمال تطبيقه"
+ },
+ "x.needsState": {
+  "en": "To be assessed",
+  "ar": "تقييمه"
+ },
+ "x.needsDesign": {
+  "en": "The document that describes it",
+  "ar": "المستند الذي يصفه"
+ },
+ "x.needsEffect": {
+  "en": "Proof that it works",
+  "ar": "ما يثبت أنه يعمل"
+ },
+ "x.needsBoth": {
+  "en": "The document that describes it, and proof that it works",
+  "ar": "المستند الذي يصفه وما يثبت أنه يعمل"
+ },
+ "x.needsReason": {
+  "en": "The reason it does not apply",
+  "ar": "سبب عدم انطباقه"
+ },
+ "x.applicable": {
+  "en": "Applicable",
+  "ar": "المنطبق"
+ },
+ "x.made": {
+  "en": "File made on",
+  "ar": "أعد الملف في"
+ },
+ "x.framework": {
+  "en": "Framework",
+  "ar": "الإطار"
+ },
+ "x.frameworkIs": {
+  "en": "CORF version 1.0 of 3 December 2025",
+  "ar": "الإصدار 1.0 في 3 ديسمبر 2025 من إطار CORF"
+ },
+ "x.whole": {
+  "en": "All baselines",
+  "ar": "المجموعات كلها"
+ },
+ "x.length": {
+  "en": "Permanent or temporary",
+  "ar": "دائم أو مؤقت"
+ },
+ "x.what": {
+  "en": "Description of the exemption",
+  "ar": "وصف الإعفاء"
+ },
+ "x.because": {
+  "en": "Justification",
+  "ar": "مبرر الطلب"
+ },
+ "x.risk": {
+  "en": "Summary of the risks",
+  "ar": "ملخص المخاطر"
+ },
+ "x.impact": {
+  "en": "Possible impact",
+  "ar": "الأثر المحتمل"
+ },
+ "x.affected": {
+  "en": "Services and assets affected",
+  "ar": "الخدمات والأصول المتأثرة"
+ },
+ "x.rating": {
+  "en": "Risk rating",
+  "ar": "درجة الخطر"
+ },
+ "x.instead": {
+  "en": "Compensating controls",
+  "ar": "الضوابط البديلة"
+ },
+ "x.when": {
+  "en": "When they will be in place",
+  "ar": "موعد تطبيقها"
+ },
+ "x.until": {
+  "en": "Exemption requested until",
+  "ar": "مدة الإعفاء المطلوبة"
+ },
+ "x.heldNote": {
+  "en": "You chose level {n}",
+  "ar": "اخترت المستوى {n}"
+ },
+ "x.by": {
+  "en": "Prepared with Sadu",
+  "ar": "أعد بأداة سدو"
+ },
+ "about.level": {
+  "en": "You choose a maturity level for each sub-domain, on the bank’s scale of five levels. The framework does not give level 3 or above to a sub-domain before all its controls are in place, so a higher choice counts as 2 until then.",
+  "ar": "تختار لكل مجال فرعي مستوى نضج على مقياس البنك ذي المستويات الخمسة، ولا يعطي الإطار المستوى 3 وما فوقه لمجال فرعي قبل أن تطبق ضوابطه كلها، فيحسب الاختيار الأعلى 2 حتى ذلك الحين."
+ },
+ "about.file": {
+  "en": "The assessment file gathers the statement of applicability, the evaluation report and the evidence for each control in one Excel file, for the independent assessor.",
+  "ar": "يجمع ملف التقييم بيان قابلية التطبيق وتقرير التقييم ودليل كل ضابط في ملف Excel واحد تسلمه إلى جهة التقييم المستقلة."
  }
 }

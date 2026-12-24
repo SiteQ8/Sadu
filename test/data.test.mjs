@@ -90,7 +90,7 @@ test('crosswalk covers every area and every reference at least once', () => {
 });
 
 test('sources and provenance are bilingual and follow the rules', () => {
-  assert.equal(b.sources.sources.length, 5);
+  assert.equal(b.sources.sources.length, 7);
   for (const s of b.sources.sources) {
     pair(s.en, s.ar, s.id); arabicLabel(s.ar, `${s.id} title`);
     pair(s.use.en, s.use.ar, `${s.id} use`); arabicLabel(s.use.ar, `${s.id} use`);

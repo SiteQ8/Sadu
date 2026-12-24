@@ -45,6 +45,8 @@ bdi,[dir=ltr]{unicode-bidi:isolate}
 .bar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .bar a:hover{text-decoration:underline}
 .bar .who{font-weight:600}
+/* a page may use the class by for something of its own: the name in the bar keeps to its line */
+.bar .who .by{margin:0;font:inherit;color:inherit}
 .bar nav{display:flex;align-items:center;gap:0 22px}
 .bar .go{background:var(--ink);color:var(--ground);padding:0 16px;font-weight:600}
 .bar .go:hover{text-decoration:none;background:var(--accent)}
@@ -328,11 +330,27 @@ dialog.note button{margin-top:20px;min-height:46px;padding:0 22px;border:0;backg
 .sums tfoot>*>*{font-weight:700;border-bottom:0;border-top:1px solid var(--ink)}
 .scale text{font-size:15px}
 .scale .axis{stroke:var(--ink);stroke-width:1.5;fill:none}
-.scale .drop{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4;fill:none}
-.scale .pt{fill:var(--ink)}
-.scale .pt.o{fill:var(--ground);stroke:var(--ink);stroke-width:2}
-.scale .n{font-size:30px;font-weight:700}
-.scale.phone .n{font-size:26px}
+.scale .lv{fill:var(--ink);stroke:var(--ink);stroke-width:1.5}
+.scale .lv.o{fill:none;stroke-dasharray:4 4}
+.scale .n{font-size:28px;font-weight:700}
+.scale .n.i{fill:var(--ground)}
+.scale.phone .n{font-size:24px}
+.scale.phone text{font-size:14px}
+/* the file, its figures and its sheets */
+.co{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);background:#fff;font-variant-numeric:tabular-nums;margin-top:clamp(20px,2.4vw,32px)}
+.co th,.co td{padding:12px clamp(10px,1.15vw,18px);text-align:start;border-bottom:1px solid var(--line);font-weight:400}
+.co thead th{color:var(--soft);font-size:15px;line-height:1.5;vertical-align:bottom}
+.co td{font-size:20px}
+.co .all>*{font-weight:700}
+.co .all td:nth-child(2),.co .all td:nth-child(3){font-size:30px;line-height:1.2}
+.co .proof{color:var(--ink)}
+.parts{display:flex;flex-wrap:wrap;background:#fff;border-bottom:2px solid var(--ink)}
+.parts li{padding:10px clamp(12px,1.4vw,22px);border-inline-end:1px solid var(--line);font-size:16px}
+.parts li:first-child{box-shadow:inset 0 3px var(--ink);font-weight:700}
+.file-more{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,40px) clamp(28px,5vw,72px);margin-top:clamp(20px,2.4vw,32px);align-items:start}
+.file-more .btn{margin-top:18px}
+.file-more h3{margin:0 0 6px}
+.file-more .src{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:10px}
 .work .told p+p{margin-top:.9em}
 .work .scale{width:100%;height:auto;margin-bottom:22px}
 /* the last entries */
@@ -352,12 +370,13 @@ dialog.note button{margin-top:20px;min-height:46px;padding:0 22px;border:0;backg
 .last div>p{margin-top:12px}
 @media (max-width:1060px){.across{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none}.across>div{grid-row:auto;display:block}.across>div:nth-child(5){border-inline-start:0}.across>div:nth-child(n+5) dt{border-top:1px solid var(--ink)}.across>div:nth-child(n+5) dt{margin-inline:calc(-1*clamp(10px,1.15vw,18px));padding-inline:clamp(10px,1.15vw,18px)}
   .last{grid-template-columns:minmax(0,1fr);gap:44px 0;border-top:0}.last>div{border-top:2px solid var(--ink)}.last>div+div{border-inline-start:0;padding-inline-start:0}.last>div:not(:last-child){padding-inline-end:0}}
-@media (max-width:860px){.sheets,.work{grid-template-columns:minmax(0,1fr)}.sheets>*+*{margin-top:0}.sheets>*+* .mx{border-top:0}.sheets>*+* thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sheets>*+* .grp th{padding-top:18px}}
+@media (max-width:860px){.sheets,.work,.file-more{grid-template-columns:minmax(0,1fr)}.sheets>*+*{margin-top:0}.sheets>*+* .mx{border-top:0}.sheets>*+* thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sheets>*+* .grp th{padding-top:18px}}
 @media (max-width:640px){
   .first{display:block}.first>*{padding-block:14px 0}.first .ask{border:0;padding:6px 0 18px}.first .facts{grid-template-columns:auto minmax(0,1fr)}.first .facts>dt:not(:first-child){border-inline-start:0;padding-inline-start:0}.first .facts>dt,.first .facts>dd{padding-block:7px}.first .facts>:nth-child(n+3){border-top:1px solid var(--line)}
   .across{display:block;border-bottom:0;background:none}.across>div,.across>div+div{border-inline-start:0;padding:0;border-bottom:1px solid var(--line)}.across>div:last-child{border-bottom:2px solid var(--ink)}
   .across dt,.across>div:nth-child(n+5) dt{padding:12px 0 0;margin:0;border:0}.across .is{border:0;margin:0;padding:2px 0 0}.across .say{padding-block:6px 14px}
   .across .is.refs{display:none}.across .is.refs+.say{padding-top:4px}.across .refs+.say li{color:var(--soft)}
+  .co thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.co tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding:14px;border-bottom:1px solid var(--line)}.co th,.co td{padding:0;border:0}.co tbody th{grid-column:1/-1;font-weight:700}.co td::before{content:attr(data-k);display:block;font-size:14px;font-weight:400;color:var(--soft);line-height:1.5}.co .all td:nth-child(2),.co .all td:nth-child(3){font-size:26px}.parts li{flex:1 1 40%;border-bottom:1px solid var(--line)}
   .mx{table-layout:fixed}.mx .more{display:none}.mx .n{width:18.5%}.mx td,.mx thead th+th{padding-inline:8px 0}.mx tbody th{padding-inline:1.7em 8px}.mx tbody th bdi{width:1.7em;margin-left:-1.7em}[dir=rtl] .mx tbody th bdi{margin:0 -1.7em 0 0}.mx .grp th{padding-inline:0}
 }
 @media print{.across{background:none}.f-register{border-top:0}}

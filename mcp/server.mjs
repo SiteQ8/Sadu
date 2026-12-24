@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import * as core from '../docs/assets/core.js';
+import * as file from '../docs/assets/assessment.js';
 
 const bundle = JSON.parse(readFileSync(new URL('../docs/data/bundle.json', import.meta.url), 'utf8'));
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -24,16 +25,22 @@ const tools = [
   { name: 'corf_list_domains', title: 'List domains', description: 'The 27 CORF domains with their baseline, reference number, title and counts. Optionally limited to one baseline.', inputSchema: { type: 'object', properties: { baseline: BASELINE, lang: LANG, response_format: FORMAT }, additionalProperties: false }, annotations: RO },
   { name: 'corf_list_subdomains', title: 'List sub-domains', description: 'The 93 CORF sub-domains with their domain, title, official page and counts of areas and controls. Optionally limited to one baseline or one domain id such as "crb:5".', inputSchema: { type: 'object', properties: { baseline: BASELINE, domain: { type: 'string', description: 'Domain id such as "crb:5" or "tprm:9".' }, lang: LANG, response_format: FORMAT }, additionalProperties: false }, annotations: RO },
   { name: 'corf_list_areas', title: 'List control areas', description: 'Control areas with a short summary and control counts. Limit to a baseline, a domain id ("orb:6") or a sub-domain id ("crb:5.6"). Paged.', inputSchema: { type: 'object', properties: { baseline: BASELINE, domain: { type: 'string' }, subdomain: { type: 'string' }, limit: LIMIT, offset: OFFSET, lang: LANG, response_format: FORMAT }, additionalProperties: false }, annotations: RO },
-  { name: 'corf_get_area', title: 'Get one control area', description: 'One control area by id ("crb:5.6.1", "5.6.1" defaults to crb, "tprm 10.1.1"): a short summary, its sub-domain and domain, the ids and official pages of its controls, and its ISO 27001, PCI DSS and SWIFT CSCF references. The official text is at the page given.', inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'Area id such as "crb:5.6.1".' }, lang: LANG, response_format: FORMAT }, required: ['id'], additionalProperties: false }, annotations: RO },
+  { name: 'corf_get_area', title: 'Get one control area', description: 'One control area by id ("crb:5.6.1", "5.6.1" defaults to crb, "tprm 10.1.1"): a short summary, its sub-domain and domain, the ids and official pages of its controls, its ISO 27001, PCI DSS and SWIFT CSCF references, and an example of the evidence an assessor looks for. The official text is at the page given.', inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'Area id such as "crb:5.6.1".' }, lang: LANG, response_format: FORMAT }, required: ['id'], additionalProperties: false }, annotations: RO },
   { name: 'corf_search', title: 'Search the register', description: 'Search control areas by id, title or summary in English or Arabic. Optionally limited to one baseline. Paged.', inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Words to find in English or Arabic.' }, baseline: BASELINE, limit: LIMIT, offset: OFFSET, lang: LANG, response_format: FORMAT }, required: ['query'], additionalProperties: false }, annotations: RO },
   { name: 'corf_crosswalk', title: 'Crosswalk from a CORF area', description: 'The ISO 27001 Annex A controls, PCI DSS v4.0.1 requirement groups and SWIFT CSCF v2026 controls that match one CORF control area. The mapping is this project\'s analysis, not an official mapping.', inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'Area id such as "crb:5.6.1".' }, lang: LANG, response_format: FORMAT }, required: ['id'], additionalProperties: false }, annotations: RO },
   { name: 'corf_reverse_crosswalk', title: 'Reverse crosswalk', description: 'Start from an ISO 27001 control ("A.5.19"), a PCI DSS requirement group ("8.4") or a SWIFT CSCF control ("2.9") and get the CORF areas mapped to it, plus what the other two frameworks say about those areas (worked out through CORF).', inputSchema: { type: 'object', properties: { framework: { type: 'string', enum: ['iso', 'pci', 'swift'] }, ref: { type: 'string', description: 'Reference id in that framework.' }, lang: LANG, response_format: FORMAT }, required: ['framework', 'ref'], additionalProperties: false }, annotations: RO },
   { name: 'corf_list_framework', title: 'List a reference framework', description: 'The full list of ISO 27001:2022 Annex A controls (93), PCI DSS v4.0.1 requirements and groups (12 and 63) or SWIFT CSCF v2026 controls (32, with mandatory or advisory status), each with the number of CORF areas mapped to it.', inputSchema: { type: 'object', properties: { framework: { type: 'string', enum: ['iso', 'pci', 'swift'] }, lang: LANG, response_format: FORMAT }, required: ['framework'], additionalProperties: false }, annotations: RO },
-  { name: 'corf_readiness_report', title: 'Readiness report', description: 'Score an assessment exported from the Sadu web app (schema "sadu/1": status per control, maturity 1 to 5 per sub-domain, applicability per sub-domain, notes). Returns overall and per baseline readiness, maturity averages, applicability counts and the largest gaps. Unknown ids and invalid values are ignored.', inputSchema: { type: 'object', properties: { assessment: { type: 'object', description: 'The exported assessment object.' }, limit: LIMIT, offset: OFFSET, lang: LANG, response_format: FORMAT }, required: ['assessment'], additionalProperties: false }, annotations: RO },
+  { name: 'corf_readiness_report', title: 'Self-assessment report', description: 'Score an assessment exported from the Sadu web app (schema "sadu/1") the way the framework counts: a control is in place or it is not, a partial one does not count, and what does not apply is left out. Returns compliance and maturity overall, per baseline and per domain, applicability counts and the largest gaps. Unknown ids and invalid values are ignored.', inputSchema: { type: 'object', properties: { assessment: { type: 'object', description: 'The exported assessment object.' }, limit: LIMIT, offset: OFFSET, lang: LANG, response_format: FORMAT }, required: ['assessment'], additionalProperties: false }, annotations: RO },
+  { name: 'corf_assessment_file', title: 'File for the independent assessment', description: 'What an exported assessment still needs before it goes to the independent assessor. part "checks" lists every step with what is done and what is open, the compliance that has evidence behind it, and the date the report is due where it applies. The other parts return the sheets of the file in the order of the CBK templates: "soa" the statement of applicability, "eval" the evaluation report, "controls" every control with its evidence, "open" what is still missing, "exempt" the exemption requests. Paged.', inputSchema: { type: 'object', properties: { assessment: { type: 'object', description: 'The exported assessment object.' }, part: { type: 'string', enum: ['checks', 'soa', 'eval', 'controls', 'open', 'exempt'], default: 'checks' }, limit: LIMIT, offset: OFFSET, lang: LANG, response_format: FORMAT }, required: ['assessment'], additionalProperties: false }, annotations: RO },
   { name: 'corf_sources', title: 'Sources and provenance', description: 'The official sources used, what each was used for, and the provenance note including the count discrepancy in the CBK document.', inputSchema: { type: 'object', properties: { lang: LANG, response_format: FORMAT }, additionalProperties: false }, annotations: RO },
 ];
 
 class ToolError extends Error {}
+const METHOD = 'Counted as in chapter 3, section 5.2 of the framework: only controls fully in place count, a domain pools its sub-domains, the overall figure is the average of the domains, and level 3 or above waits until every applicable control of the sub-domain is in place.';
+function given(args) {
+  if (!args.assessment || typeof args.assessment !== 'object') throw new ToolError('assessment must be the object exported from the Sadu web app.');
+  return args.assessment;
+}
 const pickLang = (a) => (a && a.lang === 'ar' ? 'ar' : 'en');
 const T = (o, lang) => (lang === 'ar' ? o.title_ar : o.title_en);
 const S = (o, lang) => (lang === 'ar' ? o.summary_ar : o.summary_en);
@@ -104,8 +111,9 @@ const handlers = {
     const d = idx.domains.get(s.domain);
     const b = idx.baselines.get(a.baseline);
     const cw = core.crosswalkOf(bundle, a.id);
-    const out = { ...areaRow(a, lang), subdomain_title: T(s, lang), domain: d.id, domain_title: T(d, lang), baseline_title: T(b, lang), control_ids: a.controls.map((c) => ({ id: `${a.baseline}:${c.id}`, page: c.page })), crosswalk: { iso: cw.iso.map((x) => ({ id: x.id, title: N(x, lang) })), pci: cw.pci.map((x) => ({ id: x.id, title: N(x, lang) })), swift: cw.swift.map((x) => ({ id: x.id, title: N(x, lang), mandatory: x.mandatory })) }, source: CORF_URL };
-    const md = [`# ${a.id} ${out.title}`, '', `${out.baseline_title} > ${d.id} ${out.domain_title} > ${s.id} ${out.subdomain_title}`, '', out.summary, '', `Controls (${a.controls.length}): ${a.controls.map((c) => `${a.baseline}:${c.id} (p.${c.page})`).join(', ')}`, '', `ISO 27001: ${out.crosswalk.iso.map((x) => `${x.id} ${x.title}`).join('; ') || 'none'}`, `PCI DSS: ${out.crosswalk.pci.map((x) => `${x.id} ${x.title}`).join('; ') || 'none'}`, `SWIFT CSCF: ${out.crosswalk.swift.map((x) => `${x.id} ${x.title}${x.mandatory ? '' : ' (advisory)'}`).join('; ') || 'none'}`, '', `Official text: ${page(a.page)} of ${CORF_URL}`].join('\n');
+    const ex = file.exampleOf(bundle, a.subdomain);
+    const out = { ...areaRow(a, lang), subdomain_title: T(s, lang), domain: d.id, domain_title: T(d, lang), baseline_title: T(b, lang), control_ids: a.controls.map((c) => ({ id: `${a.baseline}:${c.id}`, page: c.page })), crosswalk: { iso: cw.iso.map((x) => ({ id: x.id, title: N(x, lang) })), pci: cw.pci.map((x) => ({ id: x.id, title: N(x, lang) })), swift: cw.swift.map((x) => ({ id: x.id, title: N(x, lang), mandatory: x.mandatory })) }, evidence_example: { document: N(ex.design, lang), proof: N(ex.effect, lang) }, source: CORF_URL };
+    const md = [`# ${a.id} ${out.title}`, '', `${out.baseline_title} > ${d.id} ${out.domain_title} > ${s.id} ${out.subdomain_title}`, '', out.summary, '', `Controls (${a.controls.length}): ${a.controls.map((c) => `${a.baseline}:${c.id} (p.${c.page})`).join(', ')}`, '', `ISO 27001: ${out.crosswalk.iso.map((x) => `${x.id} ${x.title}`).join('; ') || 'none'}`, `PCI DSS: ${out.crosswalk.pci.map((x) => `${x.id} ${x.title}`).join('; ') || 'none'}`, `SWIFT CSCF: ${out.crosswalk.swift.map((x) => `${x.id} ${x.title}${x.mandatory ? '' : ' (advisory)'}`).join('; ') || 'none'}`, '', `Example of evidence: ${out.evidence_example.document}; ${out.evidence_example.proof}`, '', `Official text: ${page(a.page)} of ${CORF_URL}`].join('\n');
     return result(out, md, args);
   },
   corf_search(args) {
@@ -152,12 +160,35 @@ const handlers = {
   },
   corf_readiness_report(args) {
     const lang = pickLang(args);
-    if (!args.assessment || typeof args.assessment !== 'object') throw new ToolError('assessment must be the object exported from the Sadu web app.');
-    const ev = core.evaluate(bundle, args.assessment);
-    const gaps = paged(ev.gaps.map((a) => ({ id: a.id, title: T(a, lang), not_implemented: a.counts.not_implemented, partial: a.counts.partial, total: a.total })), args);
-    const out = { schema: ev.schema, overall: { readiness: ev.overall.readiness, band: ev.overall.band, maturity: ev.overall.maturity, assessed: ev.overall.assessed, total: ev.total, counts: ev.overall.counts }, baselines: ev.baselines.map((b) => ({ id: b.id, title: T(b, lang), readiness: b.readiness, band: b.band, maturity: b.maturity, assessed: b.assessed, total: b.total })), domains: ev.domains.map((d) => ({ id: d.id, title: T(d, lang), readiness: d.readiness, band: d.band, maturity: d.maturity, assessed: d.assessed, total: d.total })), applicability: ev.soa, gaps };
-    const md = ['# Readiness report', '', `Overall: ${out.overall.readiness == null ? 'not assessed' : out.overall.readiness + '% (' + out.overall.band + ')'}; ${out.overall.assessed} of ${out.overall.total} controls assessed; average maturity ${out.overall.maturity ?? 'not rated'}.`, `Applicability: ${ev.soa.applicable} applicable, ${ev.soa.not_applicable} not applicable, ${ev.soa.unset} unmarked sub-domains.`, '', '| Baseline | Readiness | Band | Maturity | Assessed |', '|---|---|---|---|---|', ...out.baselines.map((b) => `| ${b.id} ${b.title} | ${b.readiness == null ? '-' : b.readiness + '%'} | ${b.band || '-'} | ${b.maturity ?? '-'} | ${b.assessed}/${b.total} |`), '', `## Largest gaps (${gaps.total} areas with open controls)`, ...gaps.items.map((g) => `- ${g.id} ${g.title}: ${g.not_implemented} not implemented, ${g.partial} partial of ${g.total}`)].join('\n');
+    const ev = core.evaluate(bundle, given(args));
+    const gaps = paged(ev.gaps.map((a) => ({ id: a.id, title: T(a, lang), not_implemented: a.counts.not_implemented, partial: a.counts.partial, applicable: a.applicable })), args);
+    const line = (x) => ({ compliance: x.compliance, with_evidence: x.provenCompliance, maturity: x.maturity, assessed: x.assessed, applicable: x.applicable, total: x.total });
+    const out = { schema: ev.schema, method: METHOD, overall: { ...line(ev.overall), counts: ev.overall.counts }, baselines: ev.baselines.map((b) => ({ id: b.id, title: T(b, lang), ...line(b) })), domains: ev.domains.filter((d) => d.total).map((d) => ({ id: d.id, title: T(d, lang), ...line(d) })), applicability: ev.soa, gaps };
+    const pct = (v) => (v == null ? '-' : v + '%');
+    const md = ['# Self-assessment report', '', `Overall compliance ${pct(out.overall.compliance)}, or ${pct(out.overall.with_evidence)} counting only controls with full evidence. ${out.overall.assessed} of ${out.overall.total} controls assessed, average maturity ${out.overall.maturity ?? 'not rated'}.`, `Applicability: ${ev.soa.applicable} applicable, ${ev.soa.not_applicable} not applicable, ${ev.soa.unset} unmarked sub-domains.`, '', '| | Compliance | With evidence | Maturity | Assessed |', '|---|---|---|---|---|', ...[...out.baselines, ...out.domains].map((b) => `| ${b.id} ${b.title} | ${pct(b.compliance)} | ${pct(b.with_evidence)} | ${b.maturity ?? '-'} | ${b.assessed}/${b.total} |`), '', `## Largest gaps (${gaps.total} areas with controls not in place)`, ...gaps.items.map((g) => `- ${g.id} ${g.title}: ${g.not_implemented} not implemented and ${g.partial} partial, of ${g.applicable}`), '', METHOD].join('\n');
     return result(out, md, args);
+  },
+  corf_assessment_file(args) {
+    const lang = pickLang(args);
+    const a = given(args);
+    const part = args.part || 'checks';
+    const today = new Date().toISOString().slice(0, 10);
+    if (part === 'checks') {
+      const ev = core.evaluate(bundle, a);
+      const list = file.checks(bundle, a, ev);
+      const limit = Math.min(200, Math.max(1, Number(args.limit) || 25));
+      const steps = list.map((c) => ({ step: c.id, label: N(bundle.ui[`chk.${c.id}`], lang), done: c.done, total: c.total, open: c.open.slice(0, limit), open_total: c.open.length }));
+      const out = { ready: file.isReady(list), compliance: ev.overall.compliance, with_evidence: ev.overall.provenCompliance, report_due: file.reportDue(bundle, ev.input.entity, today), steps };
+      const md = [`# ${out.ready ? 'The file is complete' : 'What is left before the file is handed over'}`, '', `Compliance as assessed ${out.compliance ?? '-'}%, with full evidence ${out.with_evidence ?? '-'}%.`, ...(out.report_due ? [`The report is due by ${out.report_due.date}, ${out.report_due.days} days from today. ${N(bundle.assessment.notice, lang)}`] : []), '', '| Step | Done | Still open |', '|---|---|---|', ...steps.map((s) => `| ${s.label} | ${s.done} of ${s.total} | ${s.open.join(', ')}${s.open_total > s.open.length ? `, and ${s.open_total - s.open.length} more` : ''} |`)].join('\n');
+      return result(out, md, args);
+    }
+    const sheet = file.sheets(bundle, a, lang, today).find((s) => s.key === part);
+    if (!sheet) return result({ part, columns: [], total: 0, items: [] }, `Nothing to show under "${part}".`, args);
+    const plain = (cell) => { const { v, s = '' } = cell && typeof cell === 'object' ? cell : { v: cell }; return v == null ? '' : s === 'pct' ? `${core.whole(v)}%` : v; };
+    const columns = sheet.rows[sheet.head].map(plain);
+    const p = paged(sheet.rows.slice(sheet.head + 1).map((row) => row.map(plain)), args);
+    const md = [`# ${sheet.name} (${p.total})`, '', `| ${columns.join(' | ')} |`, `|${columns.map(() => '---').join('|')}|`, ...p.items.map((row) => `| ${row.map((v) => String(v).replace(/\|/g, '\\|').replace(/\n/g, ' ')).join(' | ')} |`)].join('\n');
+    return result({ part, columns, ...p }, md, args);
   },
   corf_sources(args) {
     const lang = pickLang(args);
@@ -185,7 +216,7 @@ function handle(msg) {
         protocolVersion: SUPPORTED.includes(asked) ? asked : SUPPORTED[0],
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: pkg.name, title: `${bundle.project.name_en} MCP server`, version: pkg.version },
-        instructions: 'Read-only tools for the Central Bank of Kuwait Cyber and Operational Resilience Framework v1.0: three baselines, 27 domains, 93 sub-domains and 199 control areas with short summaries, the ids and official pages of all 875 controls, a crosswalk to ISO 27001:2022, PCI DSS v4.0.1 and SWIFT CSCF v2026 in either direction, and readiness reports for assessments saved by the web app. Summaries and mappings are this project\'s own work; cite the official page returned with each area.',
+        instructions: 'Read-only tools for the Central Bank of Kuwait Cyber and Operational Resilience Framework v1.0: three baselines, 27 domains, 93 sub-domains and 199 control areas with short summaries, the ids and official pages of all 875 controls, a crosswalk to ISO 27001:2022, PCI DSS v4.0.1 and SWIFT CSCF v2026 in either direction, and for assessments saved by the web app a report and the file for the independent assessor. Summaries and mappings are this project\'s own work; cite the official page returned with each area.',
       });
       return;
     }
@@ -211,7 +242,7 @@ function handle(msg) {
 if (process.argv.includes('--selftest')) {
   let pass = 0, failn = 0;
   const ok = (cond, label) => { if (cond) { pass += 1; } else { failn += 1; console.error('FAIL: ' + label); } };
-  ok(tools.length === 12, 'twelve tools');
+  ok(tools.length === 13, 'thirteen tools');
   const call = (name, argsObj = {}) => handlers[name](argsObj);
   try {
     ok(call('corf_overview', {}).structuredContent.counts.controls === 875, 'overview counts 875');
@@ -235,13 +266,19 @@ if (process.argv.includes('--selftest')) {
     ok(call('corf_list_framework', { framework: 'pci' }).structuredContent.items.length === 63, 'pci 63');
     const sw = call('corf_list_framework', { framework: 'swift' }).structuredContent.items;
     ok(sw.length === 32 && sw.filter((c) => c.mandatory).length === 26, 'swift 32 with 26 mandatory');
-    ok(call('corf_sources', {}).structuredContent.sources.length === 5, 'five sources');
+    ok(call('corf_sources', {}).structuredContent.sources.length === 7, 'seven sources');
+    ok(ga.evidence_example.document.length > 0 && ga.evidence_example.proof.length > 0, 'an example of evidence with the area');
     const a = { schema: core.SCHEMA, status: { 'crb:4.1.1.1': 'implemented', 'crb:4.1.1.2': 'partial', 'crb:4.1.1.3': 'not_implemented', 'crb:4.1.1.4': 'not_applicable', 'nope': 'implemented' }, maturity: { 'crb:4.1': 3, 'crb:4.2': 9 }, soa: { 'crb:4.1': 'applicable', 'orb:3.1': 'not_applicable' } };
     const rep = call('corf_readiness_report', { assessment: a }).structuredContent;
-    ok(rep.overall.readiness === 50, 'readiness 50');
-    ok(rep.overall.maturity === 3, 'invalid maturity dropped, average 3');
+    ok(rep.baselines.find((x) => x.id === 'crb').domains === undefined && rep.domains.find((x) => x.id === 'crb:4').compliance === 1, 'one control of 91 in crb:4 is 1%');
+    ok(rep.overall.maturity === 2, 'level 3 counts as 2 while controls are open, and the invalid level is dropped');
     ok(rep.applicability.applicable === 1 && rep.applicability.not_applicable === 1, 'applicability counted');
     ok(rep.gaps.total === 1 && rep.gaps.items[0].id === 'crb:4.1.1', 'one gap area');
+    const left = call('corf_assessment_file', { assessment: a }).structuredContent;
+    ok(!left.ready && left.steps.length === 10 && left.steps.find((x) => x.step === 'evidence').open[0] === 'crb:4.1.1.1', 'the file names the control without evidence');
+    ok(call('corf_assessment_file', { assessment: a, part: 'soa', limit: 200 }).structuredContent.items.length === 93, 'the statement has 93 lines');
+    ok(call('corf_assessment_file', { assessment: a, part: 'controls', lang: 'ar' }).structuredContent.total === 875, 'every control has a line');
+    ok(call('corf_assessment_file', { assessment: a, part: 'exempt' }).structuredContent.total === 0, 'no exemption asked for');
     let threw = false; try { call('corf_get_area', { id: 'crb:99.9.9' }); } catch (e) { threw = e instanceof ToolError; } ok(threw, 'unknown area throws ToolError');
   } catch (e) { failn += 1; console.error('THREW: ' + e.stack); }
   console.log(`selftest: ${pass} passed, ${failn} failed`);

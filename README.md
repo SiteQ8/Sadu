@@ -1,9 +1,9 @@
 # <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Sadu | سدو
 
 <!-- film -->
-![Ten seconds of Sadu: the controls on remote access are marked, and the readiness and the report follow](docs/about/flow-en.gif)
+![A few seconds of Sadu: a control on remote access is marked and its evidence written, then the assessment file shows what is left and is downloaded](docs/about/flow-en.gif)
 
-Assess your bank against the Central Bank of Kuwait’s resilience framework, control by control, through to the report.
+Assess your institution against the Central Bank of Kuwait’s resilience framework, control by control, and leave with the file your independent assessor will ask for.
 
 **[Open it](https://sadu.3li.info/)** | [How it works](https://sadu.3li.info/about/en/) | [بالعربية](#بالعربية)
 <!-- /film -->
@@ -23,23 +23,52 @@ The Central Bank of Kuwait issued the framework on 3 December 2025. It replaces 
 
 ## How to use it
 
-1. Set the state of each control: implemented, partially implemented, not implemented or not applicable. Add a note where you need one.
-2. Rate the maturity of each sub-domain on the five levels CBK assesses against: Initial, Ad hoc, Baseline, Advanced, Innovative.
-3. Mark each sub-domain as applicable or not in the statement of applicability, and write down why anything is left out. What is left out does not count in the score.
-4. Read the result by control area, sub-domain, domain, baseline and overall, with the largest gaps listed in the report.
-5. Look up any of the 199 control areas in the crosswalk to see the ISO/IEC 27001:2022 Annex A controls, PCI DSS v4.0.1 requirement groups and SWIFT CSCF v2026 controls that match it, or start from one of those and work back.
-6. Export the assessment as JSON, print the report, or score the same file with the MCP server.
+1. Answer seven questions about your services to see which sub-domains may not apply to you. For everything you leave out, pick one of the three grounds the framework allows and explain it. That is your statement of applicability.
+2. Set the state of each control: implemented, partially implemented, not implemented or not applicable.
+3. Write down its evidence: the document that describes it, what shows that it works, and who is responsible. Every field shows an example of evidence that would do.
+4. Rate the maturity of each sub-domain on the five levels of the framework: Initial, Ad hoc, Baseline, Advanced, Innovative.
+5. Open the assessment file to see what is left before you hand it over, then download it as an Excel file.
+6. Look up any of the 199 control areas in the crosswalk to see the ISO/IEC 27001:2022 Annex A controls, PCI DSS v4.0.1 requirement groups and SWIFT CSCF v2026 controls that match it, or start from one of those and work back.
+7. Export the assessment as JSON to keep it, or score the same file with the MCP server.
 
-Everything stays in the browser. Nothing is sent anywhere.
+Everything stays in the browser. Nothing is sent anywhere. To see the tool with something in it, open the assessment file and choose the invented example.
 
-| Crosswalk | Report |
+| Assessment file | Crosswalk |
 |---|---|
-| ![The crosswalk in English](media/crosswalk-en.png) | ![The readiness report in English](media/report-en.png) |
+| ![The assessment file of an invented company, in English](media/file-en.png) | ![The crosswalk in English](media/crosswalk-en.png) |
+
+## The file for the independent assessor
+
+Every year the framework asks for an independent assessment by an assessor the central bank approves. A control passes two tests: it is written down and suits the institution, and it works. The Excel file follows the templates of the framework:
+
+| Sheet | What it holds |
+|---|---|
+| Summary | Your details, with compliance, proven compliance and maturity for each domain |
+| Applicability | The statement of applicability, in the columns of the official template |
+| Evaluation report | Compliance, maturity level, the reason for it and what to improve, for each sub-domain |
+| Controls and evidence | All 875 controls with page, state, evidence and owner, and what matches them in the three standards |
+| Still open | What each control still needs |
+| Exemption requests | One line for each control you marked, with the columns of the official request |
+
+Look at the file of an invented company in [English](https://sadu.3li.info/about/sadu-example-en.xlsx) or in [Arabic](https://sadu.3li.info/about/sadu-example-ar.xlsx). The framework wants the statement of applicability on its own template, unchanged, so copy yours into it.
+
+**Exchange, electronic payment and credit information companies.** The central bank sent them [circular 641 of 2026](https://www.cbk.gov.kw/ar/supervision/cbk-regulations-and-instructions/instructions-for-exchange-companies) on the framework. The [press reported](https://timeskuwait.com/cbk-tightens-cybersecurity-operational-resilience-rules-for-financial-firms/) in October 2026 that they must have an outside firm assess them, that the bank had to approve the firm by 30 November 2026, and that the report is due within six months of the contract. Enter the date of the contract and the tool works out the date of the report. The dates come from the press, so check the circular itself.
+
+## How compliance is counted
+
+As the framework counts it, in chapter 3, section 5.2:
+
+- A control is in place or it is not. A partial one does not count, and neither does one you have not assessed yet. What does not apply is left out.
+- A domain pools the controls of its sub-domains. The overall figure is the average of the domains, so a small domain weighs as much as a large one.
+- Maturity is averaged over the sub-domains of a domain, then over the domains. A sub-domain does not reach level 3 before every applicable control in it is in place, so a higher choice counts as 2 until then.
+- Proven compliance counts only the controls that have both kinds of evidence. A control without evidence is not compliant in an assessment.
+
+The framework does not say how to round. The tool rounds to whole percentages and one decimal of maturity, and shows 100% only when nothing is left.
 
 ## The data
 
 - **Structure.** Baselines, domains, sub-domains, control areas, control numbers and page numbers follow the official CBK document. The figures in its own summary tables add up to 200 control areas and 876 controls, while its body lists 199 and 875. The register follows the body.
-- **Summaries, Arabic text and crosswalk.** These are our own words and analysis, not the official text and not an official mapping by CBK, PCI SSC, Swift or ISO. The page number of the official text is shown on every area.
+- **Summaries, Arabic text, examples of evidence and crosswalk.** These are our own words and analysis, not the official text and not an official mapping by CBK, PCI SSC, Swift or ISO. The page number of the official text is shown on every area.
 - **SWIFT CSCF v2026** has 32 controls, 26 mandatory and 6 advisory (2.5A, 2.11A, 5.3A, 6.5A, 7.3A, 7.4A). 2.4 Back Office Data Flow Security is mandatory from this version. Status can vary by architecture type.
 - **PCI DSS v4.0.1** is held as 12 requirements and 63 requirement groups, and **ISO/IEC 27001:2022** as 4 themes and 93 Annex A controls.
 
@@ -67,12 +96,13 @@ From a clone, run `node mcp/server.mjs`. To try it without a client, run `node m
 | `corf_list_domains` | The 27 domains, or those of one baseline |
 | `corf_list_subdomains` | The 93 sub-domains with pages and counts, by baseline or domain |
 | `corf_list_areas` | Control areas with summaries, by baseline, domain or sub-domain, paged |
-| `corf_get_area` | One area: summary, control numbers and pages, crosswalk references |
+| `corf_get_area` | One area: summary, control numbers and pages, crosswalk references, an example of evidence |
 | `corf_search` | Areas found by words in English or Arabic, paged |
 | `corf_crosswalk` | ISO, PCI and SWIFT references for one area |
 | `corf_reverse_crosswalk` | From an ISO, PCI or SWIFT reference to the areas that match it, and what the other two say about them |
 | `corf_list_framework` | The full ISO, PCI or SWIFT list, with mandatory status and the number of matching areas |
-| `corf_readiness_report` | The score of an exported assessment: readiness, maturity, applicability, gaps |
+| `corf_readiness_report` | The score of an exported assessment: compliance, maturity, applicability, gaps |
+| `corf_assessment_file` | What an exported assessment still needs before the independent assessment, and any sheet of the file |
 | `corf_sources` | Sources and the provenance note |
 
 Every tool takes `lang` (`en` or `ar`) and `response_format` (`markdown` or `json`).
@@ -81,7 +111,7 @@ Every tool takes `lang` (`en` or `ar`) and `response_format` (`markdown` or `jso
 
 ```
 npm run build       # data/src to docs/data/bundle.json, with cross-checks
-npm test            # data, engine, MCP and site tests
+npm test            # data, counting, assessment file, MCP and site tests
 npm run preflight   # build, guards, selftest and tests in one go
 ```
 
@@ -95,6 +125,8 @@ Sadu is the weaving of Kuwait's Bedouin: geometric bands of red, black and white
 
 - Central Bank of Kuwait, Cyber and Operational Resilience Framework v1.0: https://www.cbk.gov.kw/en/images/corf-170113_v10_tcm10-170113.pdf
 - Central Bank of Kuwait: https://www.cbk.gov.kw/
+- Central Bank of Kuwait, instructions to exchange companies, with circular 641 of 2026: https://www.cbk.gov.kw/ar/supervision/cbk-regulations-and-instructions/instructions-for-exchange-companies
+- Times Kuwait, 20 October 2026: https://timeskuwait.com/cbk-tightens-cybersecurity-operational-resilience-rules-for-financial-firms/
 - ISO/IEC 27001:2022: https://www.iso.org/standard/27001
 - PCI Security Standards Council document library: https://www.pcisecuritystandards.org/document_library/
 - Swift Customer Security Programme: https://www.swift.com/myswift/customer-security-programme-csp
@@ -117,9 +149,9 @@ Sadu is the work of [Ali AlEnezi](https://3li.info), a senior security architect
 ## بالعربية
 
 <!-- film-ar -->
-![عشر ثوان من سدو، بند الوصول عن بعد تحدد حالة ضوابطه فتتغير الجاهزية ويمتلئ التقرير](docs/about/flow.gif)
+![ثوان من سدو، ضابط من بند الوصول عن بعد تحدد حالته ويكتب دليله، ثم يعرض ملف التقييم ما بقي وينزل](docs/about/flow.gif)
 
-قيم بنكك على إطار المرونة السيبرانية والتشغيلية، ضابطا ضابطا حتى التقرير.
+قيم مؤسستك على إطار المرونة السيبرانية والتشغيلية ضابطا ضابطا، واخرج بملف جاهز لجهة التقييم المستقلة.
 
 **[افتحها](https://sadu.3li.info/)** | [شرحها](https://sadu.3li.info/about/)
 <!-- /film-ar -->

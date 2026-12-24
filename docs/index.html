@@ -47,11 +47,12 @@
       <p id="source-line" class="source-line"></p>
     </div>
   </header>
-  <section class="tabbar" id="tabbar">
+  <section class="tabbar" id="tabbar" aria-label="الأقسام">
     <div class="tabbar-in">
       <div class="tabs" id="tabs" role="tablist" aria-label="الأقسام">
         <button type="button" role="tab" id="tab-register" aria-controls="panel-register" aria-selected="true" data-tab="register">السجل</button>
         <button type="button" role="tab" id="tab-soa" aria-controls="panel-soa" aria-selected="false" tabindex="-1" data-tab="soa">قابلية التطبيق</button>
+        <button type="button" role="tab" id="tab-file" aria-controls="panel-file" aria-selected="false" tabindex="-1" data-tab="file">ملف التقييم</button>
         <button type="button" role="tab" id="tab-crosswalk" aria-controls="panel-crosswalk" aria-selected="false" tabindex="-1" data-tab="crosswalk">المقابلة</button>
         <button type="button" role="tab" id="tab-frameworks" aria-controls="panel-frameworks" aria-selected="false" tabindex="-1" data-tab="frameworks">المراجع</button>
         <button type="button" role="tab" id="tab-report" aria-controls="panel-report" aria-selected="false" tabindex="-1" data-tab="report">التقرير</button>
@@ -62,6 +63,7 @@
   </section>
   <main id="main" class="main" tabindex="-1">
     <section id="panel-register" role="tabpanel" aria-labelledby="tab-register">
+      <h2 id="reg-title" class="sr">السجل</h2>
       <div id="summary" class="summary"></div>
       <div class="reg">
         <nav id="dindex" class="dindex"></nav>
@@ -73,6 +75,7 @@
       </div>
     </section>
     <section id="panel-soa" role="tabpanel" aria-labelledby="tab-soa" hidden></section>
+    <section id="panel-file" role="tabpanel" aria-labelledby="tab-file" hidden></section>
     <section id="panel-crosswalk" role="tabpanel" aria-labelledby="tab-crosswalk" hidden>
       <div id="cw-shell"></div>
       <div id="cw-list" class="cw-list"></div>
