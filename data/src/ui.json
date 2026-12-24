@@ -340,8 +340,8 @@
   "ar": "الإطار ملك لبنك الكويت المركزي، وأرقام الضوابط والعناوين وأرقام الصفحات من وثيقته الرسمية، أما الملخصات والنص العربي وأمثلة الأدلة والمقابلة فمن عملنا، والمقابلة ليست رسمية ولم تصدرها أي جهة من هذه الجهات."
  },
  "about.counts": {
-  "en": "The summary in the CBK document states 200 control areas and 876 controls while its body lists 199 and 875. The register follows the body.",
-  "ar": "يذكر ملخص وثيقة البنك 200 بند و876 ضابطا، بينما في متنها 199 و875، والسجل يتبع المتن."
+  "en": "The numbers the CBK document gives for its three baselines add up to 200 control areas and 876 controls, while its body lists 199 and 875. The register follows the body.",
+  "ar": "مجموع ما تذكره وثيقة البنك لمجموعاتها الثلاث 200 بند و876 ضابطا، بينما في متنها 199 و875، والسجل يتبع المتن."
  },
  "about.disclaimer": {
   "en": "Sadu is an independent tool for learning and self-assessment. It is not affiliated with or endorsed by the Central Bank of Kuwait, PCI SSC, Swift or ISO, and it does not replace the official documents or an independent assessment.",
