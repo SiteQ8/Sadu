@@ -10,7 +10,7 @@ test('empty assessment scores nothing and full implementation scores 100', () =>
   for (const id of core.allControls(b)) full.status[id] = 'implemented';
   for (const s of b.corf.subdomains) full.maturity[s.id] = 5;
   const e1 = core.evaluate(b, full);
-  assert.equal(e1.overall.readiness, 100); assert.equal(e1.overall.band, 'managed'); assert.equal(e1.overall.maturity, 5);
+  assert.equal(e1.overall.readiness, 100); assert.equal(e1.overall.band, 'high'); assert.equal(e1.overall.maturity, 5);
   for (const x of e1.baselines) assert.equal(x.readiness, 100);
 });
 
@@ -54,9 +54,9 @@ test('maturity averages per domain, baseline and overall', () => {
   assert.equal(e.overall.maturity, 3.7);
 });
 
-test('bands follow the thresholds', () => {
-  assert.equal(core.band(0), 'initial'); assert.equal(core.band(29), 'initial'); assert.equal(core.band(30), 'developing');
-  assert.equal(core.band(60), 'defined'); assert.equal(core.band(85), 'managed'); assert.equal(core.band(100), 'managed'); assert.equal(core.band(null), null);
+test('the level follows the percentage', () => {
+  assert.equal(core.band(0), 'low'); assert.equal(core.band(29), 'low'); assert.equal(core.band(30), 'fair');
+  assert.equal(core.band(60), 'good'); assert.equal(core.band(85), 'high'); assert.equal(core.band(100), 'high'); assert.equal(core.band(null), null);
 });
 
 test('crosswalk resolves references and the reverse lookup derives the other frameworks', () => {

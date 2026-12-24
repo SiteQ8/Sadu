@@ -177,7 +177,7 @@ function renderSummary() {
   el.innerHTML =
     `<div class="ledger">`
     + `<div class="ledger-cells">`
-    + cell(t('readiness.overall'), o.readiness == null ? esc(t('status.unset')) : o.readiness + '%', o.band ? bandLabel(o.band) : '', o.readiness == null ? 'na' : 'lead')
+    + cell(t('readiness.overall'), o.readiness == null ? esc(t('status.unset')) : o.readiness + '%', o.band ? t('level.is', { l: bandLabel(o.band) }) : '', o.readiness == null ? 'na' : 'lead')
     + cell(t('readiness.maturityAvg'), o.maturity == null ? esc(t('maturity.unset')) : String(o.maturity), o.maturity == null ? '' : t('maturity.' + Math.round(o.maturity)), o.maturity == null ? 'na' : '')
     + cell(t('col.assessed'), frac(o.assessed, EV.total), controls(EV.total))
     + cell(t('tab.soa'), EV.soa.applicable, t('soa.pair', { n: EV.soa.not_applicable }))
@@ -385,7 +385,7 @@ function renderReport() {
     + `<div class="report-actions"><button type="button" class="btn btn-primary" data-act="export">${esc(t('report.export'))}</button><button type="button" class="btn" data-act="import">${esc(t('report.import'))}</button><button type="button" class="btn" data-act="print">${esc(t('report.print'))}</button></div>`
     + `<p class="muted">${esc(t('report.generated', { d: dateStr }))}</p>`
     + `<div class="rep-grid">`
-    + `<div class="rep-stat"><div class="n">${o.readiness == null ? '-' : o.readiness + '%'}</div><div class="k">${esc(pair(t('readiness.overall'), bandLabel(o.band)))}</div></div>`
+    + `<div class="rep-stat"><div class="n">${o.readiness == null ? '-' : o.readiness + '%'}</div><div class="k">${esc(o.band ? t('readiness.level', { l: bandLabel(o.band) }) : t('readiness.overall'))}</div></div>`
     + `<div class="rep-stat"><div class="n">${o.maturity ?? '-'}</div><div class="k">${esc(t('readiness.maturityAvg'))}</div></div>`
     + `<div class="rep-stat"><div class="n met">${o.counts.implemented}</div><div class="k">${esc(t('status.implemented'))}</div></div>`
     + `<div class="rep-stat"><div class="n">${o.counts.partial}</div><div class="k">${esc(t('status.partial'))}</div></div>`

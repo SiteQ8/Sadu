@@ -7,12 +7,12 @@ export const MATURITY = [1, 2, 3, 4, 5];
 export const SOA = ['applicable', 'not_applicable'];
 export const FRAMEWORKS = ['iso', 'pci', 'swift'];
 
-// Readiness bands over the assessed, applicable controls.
+// Four levels of readiness, over the controls that apply and have been assessed.
 export const BANDS = [
-  { id: 'initial', min: 0 },
-  { id: 'developing', min: 30 },
-  { id: 'defined', min: 60 },
-  { id: 'managed', min: 85 },
+  { id: 'low', min: 0 },
+  { id: 'fair', min: 30 },
+  { id: 'good', min: 60 },
+  { id: 'high', min: 85 },
 ];
 
 export function band(pct) {

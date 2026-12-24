@@ -155,21 +155,29 @@
   "en": "Average maturity",
   "ar": "متوسط النضج"
  },
- "band.initial": {
-  "en": "Initial",
-  "ar": "مبدئي"
+ "readiness.level": {
+  "en": "Overall readiness, {l}",
+  "ar": "الجاهزية الإجمالية ومستواها {l}"
  },
- "band.developing": {
-  "en": "Developing",
-  "ar": "قيد التطوير"
+ "level.is": {
+  "en": "Level: {l}",
+  "ar": "المستوى {l}"
  },
- "band.defined": {
-  "en": "Defined",
-  "ar": "محدد"
+ "band.low": {
+  "en": "Low",
+  "ar": "منخفض"
  },
- "band.managed": {
-  "en": "Managed",
-  "ar": "محكم"
+ "band.fair": {
+  "en": "Fair",
+  "ar": "متوسط"
+ },
+ "band.good": {
+  "en": "Good",
+  "ar": "جيد"
+ },
+ "band.high": {
+  "en": "High",
+  "ar": "مرتفع"
  },
  "register.title": {
   "en": "The register",
@@ -284,8 +292,8 @@
   "ar": "المنطبق {a} وغير المنطبق {n}، من {t} مجالا فرعيا"
  },
  "soa.pair": {
-  "en": "applicable, {n} not applicable",
-  "ar": "منطبق، و{n} غير منطبق"
+  "en": "subdomains apply to you, {n} do not",
+  "ar": "من المجالات الفرعية تنطبق عليك، و{n} لا تنطبق"
  },
  "cw.title": {
   "en": "Crosswalk to international standards",
@@ -488,8 +496,8 @@
   "ar": "مسح التقييم"
  },
  "action.cleared": {
-  "en": "Assessment cleared",
-  "ar": "مسح التقييم"
+  "en": "The assessment is empty now",
+  "ar": "التقييم فارغ الآن"
  },
  "action.resetConfirm": {
   "en": "Clear every state, maturity rating, applicability mark and note?",
@@ -504,12 +512,12 @@
   "ar": "هذا الملف ليس تقييما من سدو"
  },
  "col.band": {
-  "en": "Band",
+  "en": "Level",
   "ar": "المستوى"
  },
  "col.assessed": {
   "en": "Assessed",
-  "ar": "المنجز"
+  "ar": "اكتمل تقييم"
  },
  "register.p": {
   "en": "p. {p}",
